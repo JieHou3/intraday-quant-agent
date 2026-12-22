@@ -1,0 +1,52 @@
+# Secrets & credentials
+Alpaca_API_Keys.txt
+*API_Keys*
+*api_key*
+*.env
+.env.*
+*.pem
+*.p12
+*.pfx
+*.key
+
+# Python / IDE / caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+.idea/
+.vscode/
+*.log
+*.tmp
+
+# Market data (licensed / large)
+data/
+quant_research/results/
+
+# Private / legacy / local-path / third-party directories
+IB_transc/
+handoff/
+external/
+Intraday-Handoff-v1.zip
+\# 美股量化交易架构规划.md
+run_night_cpu.bat
+run_night_gpu_kronos.bat
+run_overnight_orchestrator.py
+
+# SQLite ledgers & local databases
+*.sqlite
+*.sqlite3
+*.db
+
+# Large intermediate research artifacts (keep lightweight summaries, manifests, scorecards)
+artifacts/*/opportunities.csv
+artifacts/*/matches.csv
+artifacts/*/labels.csv
+artifacts/*/events.csv
+artifacts/*/event_exec_link.csv
+artifacts/*/early_exit_diagnostics.csv
+artifacts/*/arms/*/candidates_bps3.csv
+artifacts/*/arms/*/trades_bps3.csv
+artifacts/*/ledgers/

@@ -1,0 +1,17 @@
+symbol,start_date,end_date,feed,user,results_viewed,used_in_training,purpose,first_access_date,evidence_path
+TSLA,2023-01-03,2026-05-22,sip,chatgpt_and_gemini,true,true,historical_dev_and_rolling_wf,2026-05-24,data/sip_3y/TSLA.csv;audit/REVIEW.md
+NVDA,2023-01-03,2026-05-22,sip,chatgpt_and_gemini,true,true,historical_dev_audit,2026-05-24,data/sip_3y/NVDA.csv;audit/REVIEW.md
+QQQ,2023-01-03,2026-05-22,sip,chatgpt_and_gemini,true,true,historical_dev_audit,2026-05-24,data/sip_3y/QQQ.csv;audit/REVIEW.md
+SPY,2023-01-03,2026-05-22,sip,chatgpt_and_gemini,true,true,historical_dev_audit,2026-05-24,data/sip_3y/SPY.csv;audit/REVIEW.md
+TSLA,2026-05-18,2026-05-22,raw_unverified,chatgpt_and_gemini,true,false,dual_source_divergence_check,2026-12-22,data/raw/TSLA.csv;audit/research_v2/feeds.csv
+NVDA,2026-05-18,2026-05-22,raw_unverified,chatgpt_and_gemini,true,false,dual_source_divergence_check,2026-12-22,data/raw/NVDA.csv;audit/research_v2/feeds.csv
+QQQ,2026-05-18,2026-05-22,raw_unverified,chatgpt_and_gemini,true,false,dual_source_divergence_check,2026-12-22,data/raw/QQQ.csv;audit/research_v2/feeds.csv
+SPY,2026-05-18,2026-05-22,raw_unverified,chatgpt_and_gemini,true,false,dual_source_divergence_check,2026-12-22,data/raw/SPY.csv;audit/research_v2/feeds.csv
+TSLA,2026-06-01,2026-08-31,sealed_reserved,independent_evaluator_only,false,false,sealed_window_A_do_not_access,unaccessed,02_RESEARCH.md#section-1
+NVDA,2026-06-01,2026-08-31,sealed_reserved,independent_evaluator_only,false,false,sealed_window_A_do_not_access,unaccessed,02_RESEARCH.md#section-1
+QQQ,2026-06-01,2026-08-31,sealed_reserved,independent_evaluator_only,false,false,sealed_window_A_do_not_access,unaccessed,02_RESEARCH.md#section-1
+SPY,2026-06-01,2026-08-31,sealed_reserved,independent_evaluator_only,false,false,sealed_window_A_do_not_access,unaccessed,02_RESEARCH.md#section-1
+TSLA,2026-09-01,2026-11-30,sealed_reserved,independent_evaluator_only,false,false,sealed_window_B_do_not_access,unaccessed,02_RESEARCH.md#section-1
+NVDA,2026-09-01,2026-11-30,sealed_reserved,independent_evaluator_only,false,false,sealed_window_B_do_not_access,unaccessed,02_RESEARCH.md#section-1
+QQQ,2026-09-01,2026-11-30,sealed_reserved,independent_evaluator_only,false,false,sealed_window_B_do_not_access,unaccessed,02_RESEARCH.md#section-1
+SPY,2026-09-01,2026-11-30,sealed_reserved,independent_evaluator_only,false,false,sealed_window_B_do_not_access,unaccessed,02_RESEARCH.md#section-1

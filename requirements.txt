@@ -1,0 +1,10 @@
+pandas==2.2.3
+numpy==2.2.3
+requests==2.33.1
+ib-insync==0.9.86
+pytest==8.3.5
+einops==0.8.1
+huggingface_hub==0.33.1
+safetensors==0.6.2
+tqdm==4.67.1
+plotly==6.7.0

@@ -1,0 +1,36 @@
+{
+  "version": "research-2",
+  "historical_feed": "sip",
+  "realtime_feed": "iex",
+  "historical_sip_min_age_minutes": 15,
+  "paid_data_enabled": false,
+  "auto_feed_fallback": false,
+  "simulation_equity_usd": 25000,
+  "universe": ["TSLA", "NVDA", "QQQ", "SPY"],
+  "primary_symbol": "TSLA",
+  "session": "regular",
+  "decision_minutes": 3,
+  "execution_minutes": 1,
+  "max_notional_usd": 3000,
+  "max_planned_loss_fraction": 0.02,
+  "costs": {
+    "legacy_one_way_usd": 0.35,
+    "one_way_bps_grid": [0, 1.5, 3, 6],
+    "primary_bps": 3,
+    "stress_bps": 6,
+    "additional_entry_delay_minutes": 3
+  },
+  "account_daily_loss_limit_usd": null,
+  "account_drawdown_limit_usd": null,
+  "live_enabled": false,
+  "research": {
+    "min_days": 40,
+    "min_trades": 60,
+    "min_pf": 1.2,
+    "min_green_day_fraction": 0.50,
+    "max_drawdown_fraction": 0.15,
+    "min_payoff": 1.5,
+    "max_attempts_per_diagnosis": 2
+  },
+  "paper": {"min_days": 30, "min_trades": 100}
+}

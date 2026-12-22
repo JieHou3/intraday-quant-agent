@@ -1,0 +1,23 @@
+{
+  "run_id": "synthetic-cost-example-01",
+  "revision": "PA02-demo-a",
+  "symbol": "TSLA",
+  "mode": "development",
+  "feed": "sip",
+  "primary_bps": 3,
+  "stress_bps": 6,
+  "start": "2025-09-01",
+  "end": "2025-11-30",
+  "source": "SYNTHETIC - fictional test fixture only",
+  "checks": {
+    "integrity_ok": true, "risk_ok": true, "reconciled": true,
+    "cost_gap": false, "drift": false, "calibration_bad": false
+  },
+  "metrics": {
+    "days": 62, "trades": 120, "green_days": 34,
+    "net": 72.0, "pf": 1.24, "payoff": 1.7,
+    "max_dd_fraction": 0.08, "ex_best_day": 25.0,
+    "stress_net": -12.0, "delayed_net": 18.0, "joint_net": -30.0,
+    "paired_lower": -0.32
+  }
+}

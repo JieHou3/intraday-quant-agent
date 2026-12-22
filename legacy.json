@@ -1,0 +1,19 @@
+{
+  "run_id": "audit-tsla-calendar-20260522",
+  "revision": "audit-kama-day",
+  "symbol": "TSLA",
+  "mode": "development",
+  "archived": true,
+  "feed": "sip",
+  "start": "2026-02-23",
+  "end": "2026-05-22",
+  "source": "audit/sensitivity.csv latest_3m calendar (archived, not IEX)",
+  "metrics": {
+    "days": 64,
+    "trades": 173,
+    "green_days": 30,
+    "pf": 1.095960577024286,
+    "net": 132.69232052773947,
+    "ex_best_day": -8.373926828868775
+  }
+}
