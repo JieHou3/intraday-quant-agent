@@ -1,0 +1,21 @@
+{
+  "run_id": "R5-SESSION-20261224",
+  "recalibration_attempt": "1/1",
+  "blind_status": "PASS_WITH_MDIC_CAP",
+  "real_oos_viewed": false,
+  "device": "cuda",
+  "n_null_ref_worlds": 500,
+  "n_null_test_worlds": 500,
+  "null_ic_mean": -0.0056,
+  "null_ic_sd": 0.0243,
+  "null_crit_95": 0.03545,
+  "null_crit_holm3": 0.05795,
+  "fpr_at_0": 0.05,
+  "power_at_065_alpha05": 0.615,
+  "power_at_065_holm3": 0.34,
+  "mdic_80_alpha05": 0.0817,
+  "mdic_80_holm3": 0.0978,
+  "gpu_null_1000w_sec": 3.21,
+  "total_sec": 8.23,
+  "peak_vram_mib": 709.0
+}

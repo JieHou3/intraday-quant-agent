@@ -13,7 +13,6 @@ from typing import Any
 
 import numpy as np
 import pandas as pd
-from scipy.stats import spearmanr
 
 R5_FEATURE_NAMES: tuple[str, ...] = (
     "or_ret",
