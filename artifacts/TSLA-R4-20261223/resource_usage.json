@@ -1,0 +1,170 @@
+{
+  "catboost_benchmark": {
+    "backends": {
+      "CPU": {
+        "ok": true,
+        "median_sec": 0.3717,
+        "all_sec": [
+          0.3552,
+          0.3717,
+          0.3873
+        ],
+        "gpu_peak_vram_mib": 0.0,
+        "gpu_util_peak_pct": 0.0,
+        "gpu_temp_peak_c": 55.0
+      },
+      "GPU": {
+        "ok": true,
+        "median_sec": 0.6958,
+        "all_sec": [
+          0.6774,
+          0.6989,
+          0.6958
+        ],
+        "gpu_peak_vram_mib": 5207.0,
+        "gpu_util_peak_pct": 50.0,
+        "gpu_temp_peak_c": 58.0
+      }
+    },
+    "max_abs_pred_diff_cpu_vs_gpu": 65.738534,
+    "chosen_backend": "CPU",
+    "selection_rule": "fastest_reliable_backend_ignoring_returns"
+  },
+  "chosen_backend": "CPU",
+  "total_m2_fit_predict_sec": 4.67,
+  "total_m2_gpu_minutes": 0.0,
+  "per_fold": [
+    {
+      "fold": "2023Q3",
+      "backend": "CPU",
+      "n_train": 6437,
+      "n_val": 6466,
+      "n_score": 6618,
+      "elapsed_sec": 0.3906,
+      "vram_peak_mib": 129.0,
+      "gpu_util_peak_pct": 27.0,
+      "temp_peak_c": 58.0
+    },
+    {
+      "fold": "2023Q4",
+      "backend": "CPU",
+      "n_train": 6466,
+      "n_val": 6512,
+      "n_score": 6618,
+      "elapsed_sec": 0.3657,
+      "vram_peak_mib": 129.0,
+      "gpu_util_peak_pct": 0.0,
+      "temp_peak_c": 58.0
+    },
+    {
+      "fold": "2024Q1",
+      "backend": "CPU",
+      "n_train": 6512,
+      "n_val": 6512,
+      "n_score": 6466,
+      "elapsed_sec": 0.3867,
+      "vram_peak_mib": 129.0,
+      "gpu_util_peak_pct": 0.0,
+      "temp_peak_c": 57.0
+    },
+    {
+      "fold": "2024Q2",
+      "backend": "CPU",
+      "n_train": 6512,
+      "n_val": 6360,
+      "n_score": 6678,
+      "elapsed_sec": 0.3743,
+      "vram_peak_mib": 129.0,
+      "gpu_util_peak_pct": 0.0,
+      "temp_peak_c": 57.0
+    },
+    {
+      "fold": "2024Q3",
+      "backend": "CPU",
+      "n_train": 6360,
+      "n_val": 6572,
+      "n_score": 6724,
+      "elapsed_sec": 0.3859,
+      "vram_peak_mib": 129.0,
+      "gpu_util_peak_pct": 0.0,
+      "temp_peak_c": 57.0
+    },
+    {
+      "fold": "2024Q4",
+      "backend": "CPU",
+      "n_train": 6572,
+      "n_val": 6618,
+      "n_score": 6664,
+      "elapsed_sec": 0.3787,
+      "vram_peak_mib": 129.0,
+      "gpu_util_peak_pct": 0.0,
+      "temp_peak_c": 57.0
+    },
+    {
+      "fold": "2025Q1",
+      "backend": "CPU",
+      "n_train": 6618,
+      "n_val": 6558,
+      "n_score": 6360,
+      "elapsed_sec": 0.3966,
+      "vram_peak_mib": 129.0,
+      "gpu_util_peak_pct": 0.0,
+      "temp_peak_c": 57.0
+    },
+    {
+      "fold": "2025Q2",
+      "backend": "CPU",
+      "n_train": 6558,
+      "n_val": 6254,
+      "n_score": 6572,
+      "elapsed_sec": 0.3776,
+      "vram_peak_mib": 129.0,
+      "gpu_util_peak_pct": 0.0,
+      "temp_peak_c": 57.0
+    },
+    {
+      "fold": "2025Q3",
+      "backend": "CPU",
+      "n_train": 6254,
+      "n_val": 6466,
+      "n_score": 6724,
+      "elapsed_sec": 0.3998,
+      "vram_peak_mib": 129.0,
+      "gpu_util_peak_pct": 0.0,
+      "temp_peak_c": 56.0
+    },
+    {
+      "fold": "2025Q4",
+      "backend": "CPU",
+      "n_train": 6466,
+      "n_val": 6618,
+      "n_score": 6664,
+      "elapsed_sec": 0.388,
+      "vram_peak_mib": 129.0,
+      "gpu_util_peak_pct": 0.0,
+      "temp_peak_c": 56.0
+    },
+    {
+      "fold": "2026Q1",
+      "backend": "CPU",
+      "n_train": 6618,
+      "n_val": 6558,
+      "n_score": 6466,
+      "elapsed_sec": 0.3949,
+      "vram_peak_mib": 129.0,
+      "gpu_util_peak_pct": 0.0,
+      "temp_peak_c": 56.0
+    },
+    {
+      "fold": "2026Q2p",
+      "backend": "CPU",
+      "n_train": 6558,
+      "n_val": 6360,
+      "n_score": 3922,
+      "elapsed_sec": 0.4281,
+      "vram_peak_mib": 129.0,
+      "gpu_util_peak_pct": 0.0,
+      "temp_peak_c": 56.0
+    }
+  ]
+}

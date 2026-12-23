@@ -1,0 +1,142 @@
+{
+  "run_id": "TSLA-R4-20261223",
+  "parent_run_id": "TSLA-R3-P0-20261222",
+  "protocol_version": "09_DISCOVERY_PLAN_R4_v1",
+  "date": "2026-12-23",
+  "author": "Gemini",
+  "stage": "development_only",
+  "deadline_utc": "2026-12-28T09:35:27Z",
+  "max_duration_hours": 120,
+  "cutoff_date_et": "2026-05-22",
+  "sealed_windows_untouched": [
+    "2026-06-01..2026-08-31",
+    "2026-09-01..2026-11-30"
+  ],
+  "primary_folds": [
+    "2023Q3",
+    "2023Q4",
+    "2024Q1",
+    "2024Q2",
+    "2024Q3",
+    "2024Q4",
+    "2025Q1",
+    "2025Q2",
+    "2025Q3",
+    "2025Q4",
+    "2026Q1"
+  ],
+  "partial_supplement_folds": [
+    "2026Q2p"
+  ],
+  "seed": 1729,
+  "route_b": {
+    "primary_symbol": "TSLA",
+    "context_symbols": [
+      "QQQ",
+      "SPY"
+    ],
+    "decision_interval_min": 3,
+    "processing_delay_sec": 1.0,
+    "eod_flatten_min": 10,
+    "n_numeric_features": 32,
+    "feature_groups": [
+      "time_pos",
+      "trend",
+      "volatility",
+      "price_action",
+      "volume",
+      "market"
+    ],
+    "primary_label": "y60 = 10000 * (C60/P - 1) bps",
+    "secondary_diagnostic_labels": [
+      "y30",
+      "y120",
+      "mfe_60",
+      "mae_60",
+      "rv60_bps",
+      "atr_hit_60"
+    ],
+    "models": {
+      "M0_flat": "equal-day train mean y60",
+      "M0": "equal-day train mean y60 by ET 30m bucket (fallback M0_flat if <20 train days)",
+      "M1": "Ridge(alpha=10.0, fit_intercept=True) on train-standardized (32 + active_isna) with equal-day weights normalized to N_train; diagnostic LogisticRegression(C=1.0)",
+      "M2": "CatBoostRegressor(loss_function=RMSE, depth=4, iterations=200, learning_rate=0.05, l2_leaf_reg=5.0, random_seed=1729) with equal-day weights"
+    },
+    "primary_metric": "daily_equal Spearman IC delta: d_day = IC(M2) - IC(M0)",
+    "bonferroni_one_sided_alpha": 0.016666666666666666,
+    "bootstrap": {
+      "method": "within_fold_moving_block",
+      "block_len_primary": 5,
+      "sensitivity": [
+        3,
+        10
+      ],
+      "n_boot": 10000
+    },
+    "negative_controls": {
+      "real_data_whole_day_slot_perms": 100
+    },
+    "tail_rule": "LONG: pred > val_q90 and pred > 0; SHORT: pred < val_q10 and pred < 0 (strict inequality, no ties)",
+    "cost_bps_per_side": [
+      0.0,
+      1.5,
+      3.0,
+      6.0
+    ]
+  },
+  "route_a": {
+    "id": "R3-H2-clock",
+    "baseline": "R2 B1 3m decisions",
+    "challenger": "New position entries ONLY at ET 15m boundaries (09:45, 10:00, ... => (slot_idx+1)%5==0); opposite exits and trailing stops remain on all 3m bars",
+    "cost_bps_per_side": [
+      0.0,
+      1.5,
+      3.0,
+      6.0
+    ],
+    "legacy_usd_per_side": 0.35,
+    "delay_sec_scenarios": [
+      1.0,
+      181.0
+    ]
+  },
+  "input_verification": {
+    "inputs_csv_verified_count": 12,
+    "sip_3y_hashes": {
+      "data/sip_3y/TSLA.csv": "0ea297b04da41ca000b488d58544c70a0e679e0340a0f9fe5f7b7898fba951de",
+      "data/sip_3y/NVDA.csv": "b2a5a780d9c9cfdd6a1e950037c2c7f37b62c3055e1fa2edd6b1037b5bfa21a0",
+      "data/sip_3y/QQQ.csv": "dbc0458b6114767a0e939751a99e898418d9e27096030187a051342a18d33b26",
+      "data/sip_3y/SPY.csv": "b08ae805b032e4ba2e68d8af64624f1ad5c7e4f8197887b384420237d7b332f1"
+    },
+    "rows_after_cutoff": {
+      "TSLA": 0,
+      "QQQ": 0,
+      "SPY": 0,
+      "NVDA": 0
+    },
+    "max_allowed_date": "2026-05-22"
+  },
+  "r3_p0_hashes": {
+    "r3_prereg_raw_byte_sha256": "da6b16f7952890c46f3e85cc282546ee8522e28d2c8dc77efd09a94673e8d633",
+    "r3_prereg_canonical_sha256": "bfd383a9c6d8ea7c0e5fbf2899d6697cfb8a2729207adc50adc91076c6edb790",
+    "r3_matches_raw_byte_sha256": "4908acd96431f7648d081dc8ae9164d5c05e6445dcd19afe6bfcc0e3405d3795",
+    "r3_matches_canonical_sha256": "0e7250533cb870798736478ad5ea5b6be64e4567e43bccd74af882c2b69a247f"
+  },
+  "code_sha256": {
+    "09_DISCOVERY_PLAN.md": "73b31e509775740a80ce760934483d9a11b06a02a51c01c44a3f72f592369f84",
+    "discussion/002_CHATGPT_TO_GEMINI.md": "57e8864ae69ad56dab16c4da594e003ee4bc301b0b24e7ee1346fda12f8b1660",
+    "discussion/TRAVEL_RUNBOOK.md": "842ad664b0b04249dc57ad5601e913207650a5258d694245bbf96df85827a80b",
+    "exposure.csv": "e60aa3177de858810bfb0001669b712c9468b7c6a0b8fb3667263696586dd885",
+    "research/data.py": "32fbe4854e5bc4f178992f72edeac518f48db0488aab9bd493586b069e8f4f67",
+    "research/features.py": "799caef24190d0db6ba541e5ca64b6d11a10121d45ce6a0efb015c62b86a852a",
+    "research/engine.py": "cfc0b82f0ccc52b21d58a76225083056927b68e576f56b9cdbf5cb6dae892561",
+    "research/strategies.py": "fc4c36734ef37c6e10ba80d7729c292353f5a2c211989f3734ac0faf85b54434",
+    "research/evaluation.py": "c1b34a7115e6badee054abeba3a2baa76f6b5a41e5025df28d4c843c4cd7dee1",
+    "research/event_study.py": "1f57bfe74c4bb122de28c0114a0904c2fdd53029ae481ecd7e6d25fbe3d32004",
+    "research/matching.py": "81ace5cd8064431b2b019929d760fe8ba88ac9ba39bcbea12480bfe47a057bb5",
+    "research/prediction_scorecard.py": "f463df384d4f3b53450907003520d49536510c86a6c3f76044a1defbfcb3fcf3",
+    "research/travel_state.py": "247080ea247709c92b069050785b30b0d689c0339c599f8a74a6cbe727c5a629",
+    "research/gpu_monitor.py": "fe01d18b93a731234e422ba24735be89859fd3b6fe054b644c2d94f944e453a7",
+    "research/r4_q0_audit.py": "f2fbf3191d5296944664141fd488b561fbaf91f65d74d7f7061226e2eac17688"
+  }
+}

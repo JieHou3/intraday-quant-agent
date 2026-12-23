@@ -1,0 +1,7 @@
+group,n_features,catboost_imp_pct,within_day_ic_drop_mean,within_day_ic_drop_pos_quarters,pooled_ic_drop_mean,pooled_ic_drop_pos_quarters,ev_eq_tail_gross_drop_bps
+time_pos,9,39.68,0.04031,10/11,0.00231,6/11,1.5164
+volatility,4,28.14,-0.00012,6/11,0.00342,7/11,0.6503
+trend,8,24.48,0.02784,7/11,0.00023,5/11,2.0021
+market,3,2.99,0.00197,8/11,-0.00195,6/11,-0.5995
+volume,2,2.36,0.00188,6/11,0.00167,7/11,-0.1215
+price_action,6,2.35,0.008,8/11,0.00032,7/11,-0.5392

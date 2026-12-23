@@ -1,0 +1,33 @@
+idx,feature,group,unit,formula
+1,tp_frac_day,time_pos,fraction,(bar_end - open) / (close - open)
+2,tp_sin_day,time_pos,unitless,sin(2*pi*tp_frac_day)
+3,tp_cos_day,time_pos,unitless,cos(2*pi*tp_frac_day)
+4,tp_dist_open_atr,time_pos,ATR,(close - session_open_px) / cont_atr30
+5,tp_dist_prev_high_atr,time_pos,ATR,(close - prev_day_high) / cont_atr30
+6,tp_dist_prev_low_atr,time_pos,ATR,(close - prev_day_low) / cont_atr30
+7,tp_dist_prev_close_atr,time_pos,ATR,(close - prev_day_close) / cont_atr30
+8,tp_dist_or_high_atr,time_pos,ATR,(close - or_high) / cont_atr30; NaN before 09:48 bar_end
+9,tp_dist_or_low_atr,time_pos,ATR,(close - or_low) / cont_atr30; NaN before 09:48 bar_end
+10,tr_logret_1,trend,log_ret,3m 1-bar contiguous log return
+11,tr_logret_5,trend,log_ret,3m 5-bar (15m) contiguous log return
+12,tr_logret_10,trend,log_ret,3m 10-bar (30m) contiguous log return
+13,tr_logret_20,trend,log_ret,3m 20-bar (60m) contiguous log return
+14,tr_er_10,trend,ratio,10-bar Kaufman efficiency ratio
+15,tr_dist_ema24_atr,trend,ATR,(close - cont_ema24) / cont_atr30
+16,tr_ret_15m_last,trend,log_ret,log(close/open) of latest completed 15m bar <= bar_end
+17,tr_ret_60m_last,trend,log_ret,log(close/open) of latest completed non-stub 60m bar <= bar_end
+18,vo_atr30_pct,volatility,ratio,cont_atr30 / close
+19,vo_range_atr,volatility,ATR,(high - low) / cont_atr30
+20,vo_rv5_rv20_ratio,volatility,ratio,sqrt(sum r^2 last 5) / sqrt(sum r^2 last 20)
+21,vo_open_gap_prev_close,volatility,log_ret,log(session_open_px / prev_day_close)
+22,pa_signed_body_frac,price_action,fraction,(close - open) / (high - low)
+23,pa_upper_wick_frac,price_action,fraction,"(high - max(open, close)) / (high - low)"
+24,pa_lower_wick_frac,price_action,fraction,"(min(open, close) - low) / (high - low)"
+25,pa_dist_prev10_high_atr,price_action,ATR,(close - prev10_high) / cont_atr30
+26,pa_dist_prev10_low_atr,price_action,ATR,(close - prev10_low) / cont_atr30
+27,pa_dist_latest_swing_atr,price_action,ATR,(close - latest_confirmed_s3_pivot) / cont_atr30
+28,vl_rel_slot_med20,volume,ratio,volume / 20-complete-day same-slot median
+29,vl_vol5_prev5_ratio,volume,ratio,sum(vol[t-4..t]) / sum(vol[t-9..t-5])
+30,mk_qqq_ret15,market,log_ret,QQQ synchronous 5-bar (15m) complete log return ending at bar_end
+31,mk_spy_ret15,market,log_ret,SPY synchronous 5-bar (15m) complete log return ending at bar_end
+32,mk_tsla_minus_qqq_ret15,market,log_ret,tr_logret_5 - mk_qqq_ret15

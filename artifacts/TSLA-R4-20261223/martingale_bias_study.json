@@ -1,0 +1,58 @@
+{
+  "n_worlds": 100,
+  "n_days": 689,
+  "val_days": 120,
+  "score_days": 569,
+  "bars_per_day": 130,
+  "t_elig": 106,
+  "horizon_bars": 20,
+  "step_sigma_bps": 23.2312,
+  "predictor": "causal_neg_displacement_-X_t",
+  "within_day_spearman_ic": {
+    "mean": 0.5151,
+    "sd": 0.011,
+    "p025": 0.4959,
+    "p975": 0.5379
+  },
+  "pooled_spearman_ic": {
+    "mean": -0.0004,
+    "sd": 0.0171,
+    "p025": -0.0353,
+    "p975": 0.0358
+  },
+  "triggered_day_eq_dual_tail_gross_bps": {
+    "mean": 34.0363,
+    "sd": 4.8124,
+    "p025": 25.8585,
+    "p975": 43.8466
+  },
+  "ev_eq_dual_tail_gross_bps": {
+    "mean": -0.0528,
+    "sd": 4.0151,
+    "p025": -6.6701,
+    "p975": 8.1993
+  },
+  "first_trigger_per_day_gross_bps": {
+    "mean": -0.6367,
+    "sd": 5.1132,
+    "p025": -10.2731,
+    "p975": 9.6118
+  },
+  "d10_minus_d1_day_eq_bps": {
+    "mean": 70.9504,
+    "sd": 9.7577,
+    "p025": 52.6787,
+    "p975": 91.6579
+  },
+  "d10_minus_d1_ev_eq_bps": {
+    "mean": 0.1089,
+    "sd": 8.1153,
+    "p025": -12.9312,
+    "p975": 16.01
+  },
+  "real_tsla_11q_m2": {
+    "within_day_spearman_ic": 0.08387,
+    "pooled_spearman_ic": 0.01391,
+    "pooled_pearson_r": 0.02204
+  }
+}

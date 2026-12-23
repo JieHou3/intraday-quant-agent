@@ -14,6 +14,7 @@ __pycache__/
 *.py[cod]
 *$py.class
 .pytest_cache/
+catboost_info/
 .venv/
 venv/
 .idea/
@@ -50,3 +51,10 @@ artifacts/*/early_exit_diagnostics.csv
 artifacts/*/arms/*/candidates_bps3.csv
 artifacts/*/arms/*/trades_bps3.csv
 artifacts/*/ledgers/
+artifacts/*/predictions.csv
+artifacts/*/predictions.parquet
+artifacts/*/universe.csv
+artifacts/*/candidates_*.csv
+artifacts/*/trades_*.csv
+artifacts/*/daily_*.csv
+!artifacts/*/daily_ic.csv

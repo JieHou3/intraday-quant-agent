@@ -1,0 +1,183 @@
+{
+  "run_id": "TSLA-R4-20261223",
+  "data_cutoff_et": "2026-05-22",
+  "sealed_windows_touched": false,
+  "repro_commands": [
+    "python -B research/r4_q0_audit.py",
+    "python -B research/run_r4_route_b.py",
+    "python -B research/run_r4_h2_clock.py",
+    "python -B research/run_r4_disc3_q5.py",
+    "pytest tests tests_v2 audit test_review.py -p no:cacheprovider -q",
+    "python -B -m audit.research_v2"
+  ],
+  "files": [
+    {
+      "path": "artifacts/TSLA-R4-20261223/costs.csv",
+      "bytes": 822,
+      "sha256": "e4a1e2cbccb8ed5b96354dbe80396b5b52725950cc7d76760436922b16ea713c",
+      "rows": 8
+    },
+    {
+      "path": "artifacts/TSLA-R4-20261223/costs_unbiased_diagnostics.csv",
+      "bytes": 845,
+      "sha256": "7cf21c8cfea7b61bb5f726e95b47df48517af6b95599396c55ccb266beda260b",
+      "rows": 6
+    },
+    {
+      "path": "artifacts/TSLA-R4-20261223/daily_ic.csv",
+      "bytes": 127224,
+      "sha256": "fe74de2806d52704828e11a3a47c4b698d03af43097a9bcfe18cb28f4b684dd5",
+      "rows": 726
+    },
+    {
+      "path": "artifacts/TSLA-R4-20261223/deciles.csv",
+      "bytes": 14128,
+      "sha256": "2e39f0f5b762507a3def642daaedf0e14ed9efc83665bd5fb75a24cf592a7e3e",
+      "rows": 220
+    },
+    {
+      "path": "artifacts/TSLA-R4-20261223/decision.json",
+      "bytes": 3508,
+      "sha256": "9352b62972c4fc9a690c3983bccb3e33843556283384831cca495c2d0321db19",
+      "rows": null
+    },
+    {
+      "path": "artifacts/TSLA-R4-20261223/diagnostics_error_prob.csv",
+      "bytes": 677,
+      "sha256": "bb78f04e6f7cc5fbe8b19f751b8357d81ff80dbd670ffa52ab2bf93642c8a0aa",
+      "rows": 6
+    },
+    {
+      "path": "artifacts/TSLA-R4-20261223/eligibility.csv",
+      "bytes": 1071,
+      "sha256": "77019897d4c2bec7f4767addc87d86b8215511356a5a99d19dfb6e6e88ec0eb4",
+      "rows": 24
+    },
+    {
+      "path": "artifacts/TSLA-R4-20261223/feature_dictionary.csv",
+      "bytes": 2465,
+      "sha256": "3b7ec68186fbae07c5a1fb9338652fa1d4fb2d8384d5840217b8e2a48e79e348",
+      "rows": 32
+    },
+    {
+      "path": "artifacts/TSLA-R4-20261223/feature_importance_catboost.csv",
+      "bytes": 1450,
+      "sha256": "67da255d57659dd201ee33432c6c44e325bbb847ccfacc217417e28aaf2ef9bb",
+      "rows": 42
+    },
+    {
+      "path": "artifacts/TSLA-R4-20261223/fold_scores.csv",
+      "bytes": 858,
+      "sha256": "e39bb1346a391a1e984c9bf9876195109fb50e873f1a49c42fc42f94fdf629ae",
+      "rows": 12
+    },
+    {
+      "path": "artifacts/TSLA-R4-20261223/folds.csv",
+      "bytes": 1484,
+      "sha256": "1e022c1534959c618131d6a8e63aa6a7f120c5b092357f39605afd3480b6d9ab",
+      "rows": 12
+    },
+    {
+      "path": "artifacts/TSLA-R4-20261223/group_importance.csv",
+      "bytes": 471,
+      "sha256": "190b87648519200d5480778db0ea06369a1f43b5158efee3031551f5c06614f9",
+      "rows": 6
+    },
+    {
+      "path": "artifacts/TSLA-R4-20261223/h2_clock_folds.csv",
+      "bytes": 1192,
+      "sha256": "8eb53ee4500d440500a023482ff18f50ea96666ff49c4cac85dc4537585fe588",
+      "rows": 12
+    },
+    {
+      "path": "artifacts/TSLA-R4-20261223/h2_clock_summary.csv",
+      "bytes": 3447,
+      "sha256": "c501c9d749d5364809c789e82d0a225e81021959056e2c243970fa5798472b4f",
+      "rows": 14
+    },
+    {
+      "path": "artifacts/TSLA-R4-20261223/m1_reliability.csv",
+      "bytes": 553,
+      "sha256": "88d7c955c69eb483376cbf3d74f77eecb74485fe86a1d085bbd212ce0b3fbd0d",
+      "rows": 10
+    },
+    {
+      "path": "artifacts/TSLA-R4-20261223/m2_tail_matched_controls.csv",
+      "bytes": 441,
+      "sha256": "7e0e94dc8c670ffe261b64ece208ed395b6586fde7d4577c3332dd4b9ffa61d1",
+      "rows": 4
+    },
+    {
+      "path": "artifacts/TSLA-R4-20261223/martingale_bias_study.json",
+      "bytes": 1228,
+      "sha256": "a0727d33371bb1ea12fc1851b4ef964fa5021fbc539e9a0908936f6eba4fcc37",
+      "rows": null
+    },
+    {
+      "path": "artifacts/TSLA-R4-20261223/negative_controls.csv",
+      "bytes": 183,
+      "sha256": "f018f75fef396bef31b4586901b8043fdee7dba754529c8ac75382cee3a59b13",
+      "rows": 3
+    },
+    {
+      "path": "artifacts/TSLA-R4-20261223/prereg.json",
+      "bytes": 5402,
+      "sha256": "e96330a7b3ffdc25ba40bf126374890dfba5da5c46bd4e9d0dab792fe6a0b176",
+      "rows": null
+    },
+    {
+      "path": "artifacts/TSLA-R4-20261223/q0_reconciliation.json",
+      "bytes": 3998,
+      "sha256": "a6e364048522a95a4ab5b055e0f053fd6e880ada8e085226646557d46d08d27a",
+      "rows": null
+    },
+    {
+      "path": "artifacts/TSLA-R4-20261223/q5_reject_reasons.csv",
+      "bytes": 261,
+      "sha256": "3f5d639b30ef21c8d1d970ea65ad71d27a1f7a7db898da58891181efef2a4900",
+      "rows": 7
+    },
+    {
+      "path": "artifacts/TSLA-R4-20261223/q5_replay_folds.csv",
+      "bytes": 1988,
+      "sha256": "c962a62499454f7cc09bb7ba78813f42201966ecf02c77c3cc09f474da13de08",
+      "rows": 24
+    },
+    {
+      "path": "artifacts/TSLA-R4-20261223/q5_replay_summary.csv",
+      "bytes": 3835,
+      "sha256": "576c0ffe71d3774519a158a471f2ce07457dd17081f1441a273a288a6f1fdfaf",
+      "rows": 14
+    },
+    {
+      "path": "artifacts/TSLA-R4-20261223/resource_usage.json",
+      "bytes": 3945,
+      "sha256": "b82d5fcaa8b52dd5eeacb716ec726b16c86fed2e3d189edd306181e4ecad497a",
+      "rows": null
+    },
+    {
+      "path": "artifacts/TSLA-R4-20261223/scorecards/Q5_M2_REPLAY_SCORECARD.md",
+      "bytes": 2827,
+      "sha256": "7bc750b5017abda85ddaa86b39424642d35e9664d73e2bc862ac52786dcd7c00",
+      "rows": null
+    },
+    {
+      "path": "artifacts/TSLA-R4-20261223/scorecards/ROUTE_B_M1_SCORECARD.md",
+      "bytes": 2770,
+      "sha256": "5aa7b7c5d49a6c30c35ec68fd7a596ca0d80c9c15cd83790f37c966861e62346",
+      "rows": null
+    },
+    {
+      "path": "artifacts/TSLA-R4-20261223/scorecards/ROUTE_B_M2_SCORECARD.md",
+      "bytes": 2791,
+      "sha256": "4f970b8a0344310b782eb17ae2ca171e596bf1150ee214ee2c1459b3ca1f4ad2",
+      "rows": null
+    },
+    {
+      "path": "artifacts/TSLA-R4-20261223/tests.txt",
+      "bytes": 204,
+      "sha256": "e1d63844d8a0bf431562e29c96064a6e9e09a113252b9092e72cd6e237ce3f3a",
+      "rows": null
+    }
+  ]
+}

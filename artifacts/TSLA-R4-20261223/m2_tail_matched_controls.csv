@@ -1,0 +1,5 @@
+subset,control,n_events,matched_events,coverage_pct,max_abs_smd,ev_eq_event_gross,ev_eq_ctrl_gross,ev_eq_delta_bps,day_eq_delta_bps
+ALL_TAIL,C1_EXACT_SLOT,14073,14073,100.0,,3.2149,0.601,2.6139,5.8427
+ALL_TAIL,C2_MAHAL_TOP5,14073,13018,92.5,0.2739,2.9852,1.3055,1.6796,2.9515
+FIRST_DAILY_TAIL,C1_EXACT_SLOT,616,616,100.0,,-5.3742,2.0429,-7.4171,-7.4171
+FIRST_DAILY_TAIL,C2_MAHAL_TOP5,616,549,89.12,0.2574,-4.5871,0.3793,-4.9664,-4.9664

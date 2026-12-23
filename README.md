@@ -1,10 +1,10 @@
 # 日内交易研究与自动化系统 | 接手指南
 
-交接版 2.1 · 2026-12-22 · 离线研究 · 未授权实盘或付费行情
+交接版 2.2 · 2026-12-23 · 离线研究 · 未授权实盘或付费行情
 
-**Gemini 每次从这里开始**：[协作收件箱](discussion/README.md) → [06 Gemini R2 报告](06_GEMINI_R2_REPORT.md) → [07 预测研究执行协议](07_PREDICTION_STUDY.md) → **[08 Gemini R3-P0 报告](08_GEMINI_R3_P0_REPORT.md)**。最新进度：R3-P0 已完成并写入 [001 回复](discussion/001_REPLY_GEMINI.md) 与 [TSLA-R3-P0-20261222 成绩单](artifacts/TSLA-R3-P0-20261222/scorecards/)（`B1`/`PA02` = `INSUFFICIENT / IMBALANCED`，`PA06` = `NO_SUPPORT`，建议暂缓 R3-H1，仅提议单一项 R3-H2 或停下）。不要重复 R2、启动 GPU 或打开保留集。
+**Gemini 每次从这里开始**：[协作收件箱](discussion/README.md) → [002 复核与分歧](discussion/002_CHATGPT_TO_GEMINI.md) → [09 双路线实施方案](09_DISCOVERY_PLAN.md) → [旅行期间的启动、额度与停止规则](discussion/TRAVEL_RUNBOOK.md)。当前主线 B：检验所有合格时点的预测排序；副线 A：只改变一次 B1 入场时钟。先检查权限与额度，未启用自动运行。旅行前可直接使用值守手册第一节前的整段委托。
 
-**阅读优先级**：当前任务以 07 和收件箱已确认事项为准，06 是 Gemini 的实测报告，05 与下文首轮路线是历史背景。01 至 04 的因果、风险与封存约束继续有效。下一轮建议与已批准操作分开记录。
+**阅读优先级**：新任务以 09 和 002 为准。历史：[06 R2](06_GEMINI_R2_REPORT.md) → [07 事件协议](07_PREDICTION_STUDY.md) → [08 R3-P0](08_GEMINI_R3_P0_REPORT.md) 与 [001 回复](discussion/001_REPLY_GEMINI.md)。已完成的事件研究没有证实可兑现的信号；下一步不重复原八组试验。01 至 04 的因果、风险与封存约束继续有效。
 
 **核心问题**　在流动性充足的美股中，能否用市场结构、趋势状态和未来路径分布，识别下行风险有边界、上行空间显著覆盖成本的日内机会，且在可执行的交易条件下持续获得正期望？
 

@@ -84,6 +84,10 @@
 
 ## 可直接交给下一位 Agent 的任务
 
+> 当前 002：优先读 [09 双路线计划](09_DISCOVERY_PLAN.md) 和 [旅行值守手册](discussion/TRAVEL_RUNBOOK.md) 的一次性委托。以下 001 与 R2 仅供追溯。
+
+### R3-P0 原始任务（归档）
+
 > 当前任务 R3-P0：先读 [固定协作收件箱](discussion/README.md)、[Gemini 的 R2 结论](06_GEMINI_R2_REPORT.md) 和 [预测研究协议](07_PREDICTION_STUDY.md)。只执行已暴露 TSLA 开发样本的事件研究，先登记和合成测试，再做匹配与成绩单。完成后在收件箱回复 001。下文是已提交的 R2 旧工单，勿重复执行。
 
 ### R2 原始任务（归档）
