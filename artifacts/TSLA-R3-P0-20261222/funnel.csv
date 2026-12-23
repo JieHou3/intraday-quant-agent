@@ -1,0 +1,4 @@
+arm,cal_days,event_days_all,event_days_L,event_days_S,scoreable_days_all,scoreable_days_L,scoreable_days_S,raw_onsets,raw_L,raw_S,dedup60_all,dedup60_L,dedup60_S,clock_elig_60,label_complete_60,label_complete_60_L,label_complete_60_S,matched_pre_label,unmatched_c2,dropped_pair_label_c2,censored_60,missing_entry_60,conflicts,duplicates
+B1,689,689,600,586,639,433,463,7872,3829,4043,2861,1409,1452,2861,2861,1409,1452,1570,1291,0,0,0,0,0
+PA02,689,499,302,289,363,224,205,1813,913,900,795,397,398,795,795,397,398,525,270,0,0,0,9,0
+PA06,689,314,149,172,256,125,136,868,406,462,477,224,253,477,477,224,253,362,115,0,0,0,0,0

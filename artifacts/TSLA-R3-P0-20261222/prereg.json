@@ -1,0 +1,391 @@
+{
+  "run_id": "TSLA-R3-P0-20261222",
+  "parent_run_id": "TSLA-RTH-R2-20261222",
+  "protocol_version": "07_PREDICTION_STUDY_R3_P0_v1",
+  "date": "2026-12-22",
+  "author": "Gemini",
+  "stage": "development_only",
+  "cutoff_date_et": "2026-05-22",
+  "sealed_windows_untouched": [
+    "2026-06-01..2026-08-31",
+    "2026-09-01..2026-11-30"
+  ],
+  "arms": [
+    "B1",
+    "PA02",
+    "PA06"
+  ],
+  "primary_family_tests": 3,
+  "bonferroni_one_sided_alpha": 0.016666666666666666,
+  "primary_horizon_min": 60,
+  "diagnostic_horizons_min": [
+    15,
+    30,
+    60,
+    120
+  ],
+  "primary_control": "C2",
+  "supplementary_diagnostics": [
+    "Critique A: C2_U unconditional non-same-side-onset state control (E2.2.5 neutral-pool regime conditioning)",
+    "Critique B: trigger_impulse_bps & trigger_impulse_atr tercile decomposition (cutoff-to-entry chasing penalty)",
+    "Critique C: caliper 0.75/1.50 diagnostic sensitivity, unmatched bias check, day-equal vs event-equal gap"
+  ],
+  "covariates": [
+    "dir_tsla_ret15",
+    "prev_atr_pct",
+    "dir_qqq_ret15",
+    "prev_rel_vol"
+  ],
+  "caliper_primary_sd": 1.0,
+  "top_k_dates": 10,
+  "n_controls": 3,
+  "seed": 1729,
+  "match_sensitivity_seeds": [
+    1730,
+    1731
+  ],
+  "bootstrap": {
+    "method": "within_fold_circular_moving_block_with_rematching",
+    "block_len_primary": 5,
+    "block_len_sensitivity": [
+      3,
+      10
+    ],
+    "n_boot_smoke": 200,
+    "n_boot_official": 10000,
+    "valid_rate_min": 0.95,
+    "max_coverage_drop": 0.1
+  },
+  "placebo": {
+    "method": "within_fold_slot_direction_label_swap",
+    "n_perm": 500
+  },
+  "quality_gates": {
+    "min_coverage": 0.7,
+    "min_pairs": 100.0,
+    "min_event_days": 60.0,
+    "min_full_quarters_ge5": 8.0,
+    "max_abs_smd": 0.1,
+    "min_ess": 60.0,
+    "max_single_ctrl_day_weight": 0.1
+  },
+  "cost_bps_per_side": [
+    0.0,
+    1.5,
+    3.0,
+    6.0
+  ],
+  "legacy_usd_per_side": 0.35,
+  "primary_folds": [
+    "2023Q3",
+    "2023Q4",
+    "2024Q1",
+    "2024Q2",
+    "2024Q3",
+    "2024Q4",
+    "2025Q1",
+    "2025Q2",
+    "2025Q3",
+    "2025Q4",
+    "2026Q1"
+  ],
+  "partial_supplement_folds": [
+    "2026Q2p"
+  ],
+  "fold_specs": [
+    {
+      "fold": "2023Q3",
+      "is_partial": false,
+      "train_range": [
+        "2023-01-03",
+        "2023-03-30"
+      ],
+      "embargo_train_val": [
+        "2023-03-31"
+      ],
+      "val_range": [
+        "2023-04-03",
+        "2023-06-29"
+      ],
+      "embargo_val_score": [
+        "2023-06-30"
+      ],
+      "score_range": [
+        "2023-07-03",
+        "2023-09-29"
+      ],
+      "n_score": 63
+    },
+    {
+      "fold": "2023Q4",
+      "is_partial": false,
+      "train_range": [
+        "2023-04-03",
+        "2023-06-29"
+      ],
+      "embargo_train_val": [
+        "2023-06-30"
+      ],
+      "val_range": [
+        "2023-07-03",
+        "2023-09-28"
+      ],
+      "embargo_val_score": [
+        "2023-09-29"
+      ],
+      "score_range": [
+        "2023-10-02",
+        "2023-12-29"
+      ],
+      "n_score": 63
+    },
+    {
+      "fold": "2024Q1",
+      "is_partial": false,
+      "train_range": [
+        "2023-07-03",
+        "2023-09-28"
+      ],
+      "embargo_train_val": [
+        "2023-09-29"
+      ],
+      "val_range": [
+        "2023-10-02",
+        "2023-12-28"
+      ],
+      "embargo_val_score": [
+        "2023-12-29"
+      ],
+      "score_range": [
+        "2024-01-02",
+        "2024-03-28"
+      ],
+      "n_score": 61
+    },
+    {
+      "fold": "2024Q2",
+      "is_partial": false,
+      "train_range": [
+        "2023-10-02",
+        "2023-12-28"
+      ],
+      "embargo_train_val": [
+        "2023-12-29"
+      ],
+      "val_range": [
+        "2024-01-02",
+        "2024-03-27"
+      ],
+      "embargo_val_score": [
+        "2024-03-28"
+      ],
+      "score_range": [
+        "2024-04-01",
+        "2024-06-28"
+      ],
+      "n_score": 63
+    },
+    {
+      "fold": "2024Q3",
+      "is_partial": false,
+      "train_range": [
+        "2024-01-02",
+        "2024-03-27"
+      ],
+      "embargo_train_val": [
+        "2024-03-28"
+      ],
+      "val_range": [
+        "2024-04-01",
+        "2024-06-27"
+      ],
+      "embargo_val_score": [
+        "2024-06-28"
+      ],
+      "score_range": [
+        "2024-07-01",
+        "2024-09-30"
+      ],
+      "n_score": 64
+    },
+    {
+      "fold": "2024Q4",
+      "is_partial": false,
+      "train_range": [
+        "2024-04-01",
+        "2024-06-27"
+      ],
+      "embargo_train_val": [
+        "2024-06-28"
+      ],
+      "val_range": [
+        "2024-07-01",
+        "2024-09-27"
+      ],
+      "embargo_val_score": [
+        "2024-09-30"
+      ],
+      "score_range": [
+        "2024-10-01",
+        "2024-12-31"
+      ],
+      "n_score": 64
+    },
+    {
+      "fold": "2025Q1",
+      "is_partial": false,
+      "train_range": [
+        "2024-07-01",
+        "2024-09-27"
+      ],
+      "embargo_train_val": [
+        "2024-09-30"
+      ],
+      "val_range": [
+        "2024-10-01",
+        "2024-12-30"
+      ],
+      "embargo_val_score": [
+        "2024-12-31"
+      ],
+      "score_range": [
+        "2025-01-02",
+        "2025-03-31"
+      ],
+      "n_score": 60
+    },
+    {
+      "fold": "2025Q2",
+      "is_partial": false,
+      "train_range": [
+        "2024-10-01",
+        "2024-12-30"
+      ],
+      "embargo_train_val": [
+        "2024-12-31"
+      ],
+      "val_range": [
+        "2025-01-02",
+        "2025-03-28"
+      ],
+      "embargo_val_score": [
+        "2025-03-31"
+      ],
+      "score_range": [
+        "2025-04-01",
+        "2025-06-30"
+      ],
+      "n_score": 62
+    },
+    {
+      "fold": "2025Q3",
+      "is_partial": false,
+      "train_range": [
+        "2025-01-02",
+        "2025-03-28"
+      ],
+      "embargo_train_val": [
+        "2025-03-31"
+      ],
+      "val_range": [
+        "2025-04-01",
+        "2025-06-27"
+      ],
+      "embargo_val_score": [
+        "2025-06-30"
+      ],
+      "score_range": [
+        "2025-07-01",
+        "2025-09-30"
+      ],
+      "n_score": 64
+    },
+    {
+      "fold": "2025Q4",
+      "is_partial": false,
+      "train_range": [
+        "2025-04-01",
+        "2025-06-27"
+      ],
+      "embargo_train_val": [
+        "2025-06-30"
+      ],
+      "val_range": [
+        "2025-07-01",
+        "2025-09-29"
+      ],
+      "embargo_val_score": [
+        "2025-09-30"
+      ],
+      "score_range": [
+        "2025-10-01",
+        "2025-12-31"
+      ],
+      "n_score": 64
+    },
+    {
+      "fold": "2026Q1",
+      "is_partial": false,
+      "train_range": [
+        "2025-07-01",
+        "2025-09-29"
+      ],
+      "embargo_train_val": [
+        "2025-09-30"
+      ],
+      "val_range": [
+        "2025-10-01",
+        "2025-12-30"
+      ],
+      "embargo_val_score": [
+        "2025-12-31"
+      ],
+      "score_range": [
+        "2026-01-02",
+        "2026-03-31"
+      ],
+      "n_score": 61
+    },
+    {
+      "fold": "2026Q2p",
+      "is_partial": true,
+      "train_range": [
+        "2025-10-01",
+        "2025-12-30"
+      ],
+      "embargo_train_val": [
+        "2025-12-31"
+      ],
+      "val_range": [
+        "2026-01-02",
+        "2026-03-30"
+      ],
+      "embargo_val_score": [
+        "2026-03-31"
+      ],
+      "score_range": [
+        "2026-04-01",
+        "2026-05-22"
+      ],
+      "n_score": 37
+    }
+  ],
+  "verified_inputs_sha256": {
+    "data/sip_3y/TSLA.csv": "0ea297b04da41ca000b488d58544c70a0e679e0340a0f9fe5f7b7898fba951de",
+    "data/sip_3y/QQQ.csv": "dbc0458b6114767a0e939751a99e898418d9e27096030187a051342a18d33b26"
+  },
+  "code_sha256": {
+    "research/data.py": "32fbe4854e5bc4f178992f72edeac518f48db0488aab9bd493586b069e8f4f67",
+    "research/features.py": "799caef24190d0db6ba541e5ca64b6d11a10121d45ce6a0efb015c62b86a852a",
+    "research/engine.py": "cfc0b82f0ccc52b21d58a76225083056927b68e576f56b9cdbf5cb6dae892561",
+    "research/strategies.py": "fc4c36734ef37c6e10ba80d7729c292353f5a2c211989f3734ac0faf85b54434",
+    "research/evaluation.py": "c1b34a7115e6badee054abeba3a2baa76f6b5a41e5025df28d4c843c4cd7dee1",
+    "research/event_study.py": "0ab1c3e3c53dd22619c22b6369ff8cd787c78e981f1783a7d2fc320aff80c8ef",
+    "research/matching.py": "81ace5cd8064431b2b019929d760fe8ba88ac9ba39bcbea12480bfe47a057bb5",
+    "research/prediction_scorecard.py": "f463df384d4f3b53450907003520d49536510c86a6c3f76044a1defbfcb3fcf3",
+    "research/run_r3_p0.py": "327feeb22b7cdd9fe773a350b80cf8c9e1c8b5dbcb3ee95fb87c699602493fec",
+    "tests_v2/test_prediction_study.py": "94f3a0c1cc8ff701f76e9111a439c32b20d61da0862c1e02177d0326b3d66dda",
+    "07_PREDICTION_STUDY.md": "616cf3752e7ff6fc5a0fee3564254d4efb7281a2df396dcc0d213de734260265",
+    "exposure.csv": "e60aa3177de858810bfb0001669b712c9468b7c6a0b8fb3667263696586dd885"
+  }
+}

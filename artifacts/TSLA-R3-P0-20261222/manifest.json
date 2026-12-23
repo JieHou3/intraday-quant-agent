@@ -1,0 +1,28 @@
+{
+  "run_id": "TSLA-R3-P0-20261222",
+  "parent_run_id": "TSLA-RTH-R2-20261222",
+  "python": "3.13.12 (tags/v3.13.12:1cbe481, Feb  3 2026, 18:22:25) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "numpy": "2.2.3",
+  "pandas": "2.2.3",
+  "prereg_sha256": "da6b16f7952890c46f3e85cc282546ee8522e28d2c8dc77efd09a94673e8d633",
+  "matches_sha256": "0e7250533cb870798736478ad5ea5b6be64e4567e43bccd74af882c2b69a247f",
+  "matches_locked_before_labels": true,
+  "verified_inputs_sha256": {
+    "data/sip_3y/TSLA.csv": "0ea297b04da41ca000b488d58544c70a0e679e0340a0f9fe5f7b7898fba951de",
+    "data/sip_3y/QQQ.csv": "dbc0458b6114767a0e939751a99e898418d9e27096030187a051342a18d33b26"
+  },
+  "n_scoring_sessions": 726,
+  "n_full_quarter_sessions": 689,
+  "dup_counts": {
+    "B1": 0,
+    "PA02": 0,
+    "PA06": 0
+  },
+  "bootstrap_completed": true,
+  "bootstrap_method": "vectorized_event_major_efraimidis_spirakis_exact_wors",
+  "bootstrap_smoke_sec_vectorized": 0.94,
+  "bootstrap_elapsed_sec": 105.13,
+  "matches_rows": 150962,
+  "events_rows": 11103
+}
