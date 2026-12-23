@@ -1,0 +1,106 @@
+{
+  "m2_all_tail_ev_eq_gross": {
+    "n_events": 14073,
+    "n_days": 616,
+    "mean": 3.2149,
+    "se": 3.0475,
+    "ci_low_95": -2.7465,
+    "ci_high_95": 9.2373,
+    "lower_5": -1.8871
+  },
+  "m2_all_tail_ev_eq_net3": {
+    "n_events": 14073,
+    "n_days": 616,
+    "mean": -2.7847,
+    "se": 3.0476,
+    "ci_low_95": -8.747,
+    "ci_high_95": 3.2371,
+    "lower_5": -7.8867
+  },
+  "m2_nonoverlap_60m_ev_eq_gross": {
+    "n_events": 873,
+    "n_days": 449,
+    "mean": 1.8915,
+    "se": 4.6944,
+    "ci_low_95": -7.3254,
+    "ci_high_95": 10.8833,
+    "lower_5": -5.9082
+  },
+  "m2_nonoverlap_60m_ev_eq_net3": {
+    "n_events": 873,
+    "n_days": 449,
+    "mean": -4.1092,
+    "se": 4.6945,
+    "ci_low_95": -13.3258,
+    "ci_high_95": 4.8853,
+    "lower_5": -11.9093
+  },
+  "m2_first_daily_gross": {
+    "n_events": 616,
+    "n_days": 616,
+    "mean": -5.3742,
+    "se": 6.1526,
+    "ci_low_95": -17.4119,
+    "ci_high_95": 6.6685,
+    "lower_5": -15.3854
+  },
+  "m2_first_daily_net3": {
+    "n_events": 616,
+    "n_days": 616,
+    "mean": -11.3744,
+    "se": 6.1527,
+    "ci_low_95": -23.4128,
+    "ci_high_95": 0.6711,
+    "lower_5": -21.3871
+  },
+  "m2_c1_delta_all_tail_ev_eq": {
+    "n_events": 14073,
+    "n_days": 616,
+    "mean": 2.6139,
+    "se": 3.0772,
+    "ci_low_95": -3.4292,
+    "ci_high_95": 8.7119,
+    "lower_5": -2.5182
+  },
+  "m2_c1_delta_first_daily": {
+    "n_events": 616,
+    "n_days": 616,
+    "mean": -7.4171,
+    "se": 6.1171,
+    "ci_low_95": -19.4751,
+    "ci_high_95": 4.4279,
+    "lower_5": -17.3856
+  },
+  "m2_pooled_corr_11q": {
+    "n_rows": 72554,
+    "n_days": 689,
+    "pooled_pearson_r": {
+      "point": 0.02204,
+      "se": 0.01722,
+      "ci_low_95": -0.01265,
+      "ci_high_95": 0.05502
+    },
+    "pooled_spearman_ic": {
+      "point": 0.01391,
+      "se": 0.01401,
+      "ci_low_95": -0.01352,
+      "ci_high_95": 0.04068,
+      "note": "fixed-global-rank day-block approximation"
+    }
+  },
+  "predictable_metric_gate_real_m2": {
+    "status": "INFORMATION_ONLY",
+    "reason": "unbiased_pooled_ic_pos_but_clustered_net3_lb<=0",
+    "diagnostic_only_anticipating": {
+      "within_day_spearman_ic": 0.08387,
+      "triggered_day_eq_net3_bps": 0.2464,
+      "naive_gate_would_pass": true
+    },
+    "predictable_gate_inputs": {
+      "pooled_ic": 0.01391,
+      "ev_eq_net3_lb5_bps": -7.8867,
+      "first_daily_net3_bps": -11.3744,
+      "nonoverlap_net3_bps": -4.1092
+    }
+  }
+}

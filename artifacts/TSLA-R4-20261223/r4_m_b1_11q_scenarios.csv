@@ -1,0 +1,3 @@
+scenario,trades,avg_notional_usd,gross_usd,fees_usd,net_usd,gross_bps_per_trade
+bps_0,2178,2847.83,2789.82,0.0,2789.82,4.5
+bps_3,2177,2847.55,2687.22,3719.29,-1032.07,4.33

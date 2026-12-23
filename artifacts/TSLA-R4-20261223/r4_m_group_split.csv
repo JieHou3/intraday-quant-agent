@@ -1,0 +1,3 @@
+subgroup,n_features,features,catboost_imp_pct,within_day_ic_drop_mean,pooled_ic_drop_mean
+time_clock,3,"tp_frac_day,tp_sin_day,tp_cos_day",8.95,0.0,0.0
+time_level_anchor,6,"tp_dist_open_atr,tp_dist_prev_high_atr,tp_dist_prev_low_atr,tp_dist_prev_close_atr,tp_dist_or_high_atr,tp_dist_or_low_atr",30.74,0.03777,0.00259

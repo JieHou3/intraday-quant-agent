@@ -1,5 +1,6 @@
 {
   "run_id": "TSLA-R4-20261223",
+  "status": "DONE_R4_ALPHA_NO_GO",
   "data_cutoff_et": "2026-05-22",
   "sealed_windows_touched": false,
   "repro_commands": [
@@ -7,10 +8,23 @@
     "python -B research/run_r4_route_b.py",
     "python -B research/run_r4_h2_clock.py",
     "python -B research/run_r4_disc3_q5.py",
+    "python -B research/run_r4_m_hardening.py",
     "pytest tests tests_v2 audit test_review.py -p no:cacheprovider -q",
     "python -B -m audit.research_v2"
   ],
   "files": [
+    {
+      "path": "artifacts/TSLA-R4-20261223/claude_opus_final_signoff.md",
+      "bytes": 5340,
+      "sha256": "2bcc48e10ba5f26caf797959980d48ab172a358e115a6ad4331563c8a8c20034",
+      "rows": null
+    },
+    {
+      "path": "artifacts/TSLA-R4-20261223/claude_opus_review.md",
+      "bytes": 15788,
+      "sha256": "0a13639b8c68388732461480d2fb7605102a11be4cb92f7a0e14293c7721eb0d",
+      "rows": null
+    },
     {
       "path": "artifacts/TSLA-R4-20261223/costs.csv",
       "bytes": 822,
@@ -150,6 +164,42 @@
       "rows": 14
     },
     {
+      "path": "artifacts/TSLA-R4-20261223/r4_m_2x2_factorial.csv",
+      "bytes": 1204,
+      "sha256": "05573ab0bd5efa963363161826add1161812009acd652b76426d4d0b7486334a",
+      "rows": 10
+    },
+    {
+      "path": "artifacts/TSLA-R4-20261223/r4_m_b1_11q_scenarios.csv",
+      "bytes": 175,
+      "sha256": "34d4191c2ae800b3bb66f2fdaba3529c7ded9d7a2e721bc4e112184ee7665022",
+      "rows": 2
+    },
+    {
+      "path": "artifacts/TSLA-R4-20261223/r4_m_clustered_ci.json",
+      "bytes": 2535,
+      "sha256": "f5bd042d1b700e91019f6d1b7eb38fefffd4ccabc356f423daf111e9ce45c51e",
+      "rows": null
+    },
+    {
+      "path": "artifacts/TSLA-R4-20261223/r4_m_group_split.csv",
+      "bytes": 321,
+      "sha256": "0b3355d996e9d42d792175fc6d5b2b88220b018bc6b0be20d5334a1d4cb6e1dc",
+      "rows": 2
+    },
+    {
+      "path": "artifacts/TSLA-R4-20261223/r4_m_signflip_null.json",
+      "bytes": 3546,
+      "sha256": "9341ebcfe3051fca02ea906113fc503824303c824ef45d5bfe90abf05701c4fc",
+      "rows": null
+    },
+    {
+      "path": "artifacts/TSLA-R4-20261223/r4_m_signflip_worlds.csv",
+      "bytes": 5864,
+      "sha256": "0ed6c13649586147c386824cc38a85165daf4748b21a0701dd8f4b3b18e001c4",
+      "rows": 50
+    },
+    {
       "path": "artifacts/TSLA-R4-20261223/resource_usage.json",
       "bytes": 3945,
       "sha256": "b82d5fcaa8b52dd5eeacb716ec726b16c86fed2e3d189edd306181e4ecad497a",
@@ -176,7 +226,7 @@
     {
       "path": "artifacts/TSLA-R4-20261223/tests.txt",
       "bytes": 204,
-      "sha256": "e1d63844d8a0bf431562e29c96064a6e9e09a113252b9092e72cd6e237ce3f3a",
+      "sha256": "00fd26a318c39272872d5bd007fc5353b6b811c4d3bf6c89581298fbdf93c714",
       "rows": null
     }
   ]

@@ -2,9 +2,9 @@
 
 交接版 2.2 · 2026-12-23 · 离线研究 · 未授权实盘或付费行情
 
-**Gemini 每次从这里开始**：[协作收件箱](discussion/README.md) → [002 复核与分歧](discussion/002_CHATGPT_TO_GEMINI.md) → [09 双路线实施方案](09_DISCOVERY_PLAN.md) → [旅行期间的启动、额度与停止规则](discussion/TRAVEL_RUNBOOK.md)。当前主线 B：检验所有合格时点的预测排序；副线 A：只改变一次 B1 入场时钟。先检查权限与额度，未启用自动运行。旅行前可直接使用值守手册第一节前的整段委托。
+**最新进度（2026-12-23 · R4 已结案 `NO_GO`）**：[协作收件箱](discussion/README.md) → **[10 R4 完整报告](10_GEMINI_R4_REPORT.md)** → **[002 回复](discussion/002_REPLY_GEMINI.md)** → [09 双路线方案](09_DISCOVERY_PLAN.md)。`Q0–Q6`、`Claude Opus 5.5` 审计与 `R4-M` 50 世界端到端 Rademacher 零假设加固已完成：Route A 证伪、Route B 无偏口径落在零假设中心、无晋级候选，封存窗 `2026-06-01..2026-11-30` 未触碰。
 
-**阅读优先级**：新任务以 09 和 002 为准。历史：[06 R2](06_GEMINI_R2_REPORT.md) → [07 事件协议](07_PREDICTION_STUDY.md) → [08 R3-P0](08_GEMINI_R3_P0_REPORT.md) 与 [001 回复](discussion/001_REPLY_GEMINI.md)。已完成的事件研究没有证实可兑现的信号；下一步不重复原八组试验。01 至 04 的因果、风险与封存约束继续有效。
+**阅读优先级**：新结论以 10 和 002 回复为准。历史：[06 R2](06_GEMINI_R2_REPORT.md) → [07 事件协议](07_PREDICTION_STUDY.md) → [08 R3-P0](08_GEMINI_R3_P0_REPORT.md) → [09 双路线](09_DISCOVERY_PLAN.md)。01 至 04 的因果、风险与封存约束继续有效。
 
 **核心问题**　在流动性充足的美股中，能否用市场结构、趋势状态和未来路径分布，识别下行风险有边界、上行空间显著覆盖成本的日内机会，且在可执行的交易条件下持续获得正期望？
 
