@@ -1,0 +1,98 @@
+{
+  "run_id": "R6-ORMOM-OOU-20261224",
+  "design": "R6-ORMOM-OOU",
+  "u_orig": [
+    "TSLA",
+    "NVDA",
+    "AAPL",
+    "MSFT",
+    "AMZN",
+    "META",
+    "GOOGL",
+    "AMD",
+    "AVGO",
+    "NFLX",
+    "QQQ",
+    "SPY"
+  ],
+  "u_new_cross_asset_etfs": [
+    "TLT",
+    "GLD",
+    "XLU",
+    "XLP",
+    "XLE"
+  ],
+  "u_new_sector_broad_etfs": [
+    "IWM",
+    "DIA",
+    "XLF",
+    "XLK",
+    "XLV",
+    "XLI",
+    "XLY",
+    "SMH",
+    "ARKK"
+  ],
+  "u_new_nontech_equities": [
+    "JPM",
+    "BAC",
+    "WMT",
+    "COST",
+    "JNJ",
+    "XOM",
+    "CVX",
+    "UNH",
+    "HD",
+    "PG",
+    "V",
+    "MA"
+  ],
+  "short_borrow_note": [
+    "ARKK"
+  ],
+  "feed_signal_primary": "sip",
+  "feed_signal_live_parity": "iex",
+  "adjustment": "split",
+  "burn_in_h1_window": "2021-01-04..2023-05-31",
+  "r5_oos_reconcile_window": "2023-06-01..2026-05-22",
+  "g2_window": "2021-01-04..2026-05-22",
+  "g4_iex_window": "2025-01-02..2026-05-22",
+  "sealed_windows_untouched": "2026-06-01..2026-11-30",
+  "max_allowed_date": "2026-05-22",
+  "signal_primary": "sign(log(C_0944 / O_1Day_open))",
+  "signal_open_fallback": "O_0930_1m_with_parity_audit",
+  "entry_nbbo_et": "09:45:00.500",
+  "exit_nbbo_et": "15:50:00.500",
+  "impact_bps_per_side": 0.5,
+  "position_sizing": "min_2000_or_60_over_sigma20d_trailing_integer_shares",
+  "arms_primary": [
+    "A0_ORMOM"
+  ],
+  "arms_secondary_holm": [
+    "A0_MKT",
+    "A0_Z05_TRAIL"
+  ],
+  "block_lengths": [
+    1,
+    5,
+    10,
+    20
+  ],
+  "bootstrap_reps": 2000,
+  "null_worlds_gpu": 1000,
+  "cumulative_trials_through_r6": 21,
+  "gates": {
+    "h1_alpha_one_sided": 0.1,
+    "h1_min_gross_bps_per_trade": 2.0,
+    "g2_min_pos_symbols": 15,
+    "g2_total_symbols": 26,
+    "g3_breakeven_over_median_cost_min": 1.5,
+    "g4_spy_qqq_sign_agree_min": 0.97,
+    "g4_panel_sign_agree_min": 0.93,
+    "g4_iex_gross_ratio_min": 0.8,
+    "g5_min_passed": 3,
+    "g5_max_year_gross_share": 0.5
+  },
+  "contamination_disclosure": "R5 trained A1/A2 ML models on 2021-01-04..2023-05-31 using or_ret, but zero-parameter A0_ORMOM was never scored or selected on that window.",
+  "canonical_sha256": "4a260a2e7275c3b133900e4ccb95225b20da6769f28e1e3018dce7ca7b2a51d4"
+}
