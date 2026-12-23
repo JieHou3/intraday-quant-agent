@@ -6,7 +6,12 @@ from pathlib import Path
 
 import pytest
 
-from research.alpaca_data import cache_alpaca_bars, fetch_alpaca_bars_df, validate_fetch_request
+from research.alpaca_data import (
+    cache_alpaca_bars,
+    fetch_alpaca_bars_df,
+    fetch_alpaca_quotes_window,
+    validate_fetch_request,
+)
 
 
 class _FakeResp:
@@ -114,4 +119,39 @@ def test_pagination_dedup_manifest_and_credential_redaction(tmp_path: Path):
             session_http=err_http,
         )
     assert "FAKE_KEY_111" not in str(exc_info.value)
+    assert fake_secret not in str(exc_info.value)
+
+
+def test_quotes_window_sealed_guard_parsing_and_redaction(tmp_path: Path):
+    keys_file = tmp_path / "dummy_keys.txt"
+    fake_secret = "QUOTE_SECRET_777"
+    keys_file.write_text(f"key: QKEY_111\nsecret: {fake_secret}\n", encoding="utf-8")
+
+    with pytest.raises(ValueError, match="SEALED_WINDOW_BLOCKED"):
+        fetch_alpaca_quotes_window(
+            "TSLA", "2026-06-01T13:45:00Z", "2026-06-01T13:45:10Z", keys_file=keys_file, session_http=_FakeHttp([])
+        )
+
+    q_http = _FakeHttp([
+        _FakeResp(200, {
+            "quotes": {
+                "TSLA": [
+                    {"t": "2025-05-15T13:45:00.1Z", "bp": 300.00, "bs": 2, "ap": 300.04, "as": 3},
+                    {"t": "2025-05-15T13:45:00.5Z", "bp": 300.00, "bs": 1, "ap": 0.0, "as": 0},  # invalid filtered
+                ]
+            }
+        })
+    ])
+    qdf = fetch_alpaca_quotes_window(
+        "TSLA", "2025-05-15T13:45:00Z", "2025-05-15T13:45:10Z", feed="sip", keys_file=keys_file, session_http=q_http
+    )
+    assert len(qdf) == 1
+    assert qdf["ask_price"].iloc[0] == 300.04
+
+    err_http = _FakeHttp([_FakeResp(403, {"message": "denied"})])
+    with pytest.raises(RuntimeError, match="ALPACA_QUOTES_HTTP_ERROR status=403") as exc_info:
+        fetch_alpaca_quotes_window(
+            "TSLA", "2025-05-15T13:45:00Z", "2025-05-15T13:45:10Z", feed="sip", keys_file=keys_file, session_http=err_http
+        )
+    assert "QKEY_111" not in str(exc_info.value)
     assert fake_secret not in str(exc_info.value)

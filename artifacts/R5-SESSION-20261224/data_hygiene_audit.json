@@ -1,0 +1,147 @@
+{
+  "run_id": "R5-SESSION-20261224",
+  "adjustment_asof": "2026-12-23",
+  "feed": "sip",
+  "adjustment": "split",
+  "max_allowed_date_et": "2026-05-22",
+  "sealed_windows_touched": false,
+  "early_close_dates_excluded": [
+    "2021-11-26",
+    "2022-11-25",
+    "2023-07-03",
+    "2023-11-24",
+    "2024-07-03",
+    "2024-11-29",
+    "2024-12-24",
+    "2025-07-03",
+    "2025-11-28",
+    "2025-12-24",
+    "2026-11-27",
+    "2026-12-24"
+  ],
+  "auto_detected_early_close_dates": [],
+  "symbols_meta": [
+    {
+      "symbol": "TSLA",
+      "cached": false,
+      "rows": 527565,
+      "meta_fb_stitched": false,
+      "elapsed_sec": 154.6,
+      "sha256": "68aa32c401f29b06116128bdc27f8967d242c61e396465da6c7d920e5afa5c71"
+    },
+    {
+      "symbol": "NVDA",
+      "cached": false,
+      "rows": 527373,
+      "meta_fb_stitched": false,
+      "elapsed_sec": 132.8,
+      "sha256": "5749961e117af8d3df893f8d70c1b8fc41a5cc575302ed5d966bdfdc6203071d"
+    },
+    {
+      "symbol": "AAPL",
+      "cached": false,
+      "rows": 527020,
+      "meta_fb_stitched": false,
+      "elapsed_sec": 127.8,
+      "sha256": "fe67437520700007ed9784bec2f9365638e3c2766f41b6d42f3e3261368ee919"
+    },
+    {
+      "symbol": "MSFT",
+      "cached": false,
+      "rows": 526497,
+      "meta_fb_stitched": false,
+      "elapsed_sec": 119.5,
+      "sha256": "6eca6d6e8352a0215c10237853e637597b7931fdac0c7bcec8d1920e7c558324"
+    },
+    {
+      "symbol": "AMZN",
+      "cached": false,
+      "rows": 526207,
+      "meta_fb_stitched": false,
+      "elapsed_sec": 112.5,
+      "sha256": "386b0a7f1369e03c8a6d49af6ca0794b0d853aa50889a7f3b0f1fc6cc914353f"
+    },
+    {
+      "symbol": "META",
+      "cached": false,
+      "rows": 526537,
+      "meta_fb_stitched": false,
+      "elapsed_sec": 191.9,
+      "sha256": "be0508d84af0d1f4d853ea883f3664e65a3d2fbd63d4e703b535db43f5b0e444"
+    },
+    {
+      "symbol": "GOOGL",
+      "cached": false,
+      "rows": 517737,
+      "meta_fb_stitched": false,
+      "elapsed_sec": 101.4,
+      "sha256": "341c55f25440d43db58e54be8b4677f32728e96cd50b34acc975b51adce7be36"
+    },
+    {
+      "symbol": "AMD",
+      "cached": false,
+      "rows": 526992,
+      "meta_fb_stitched": false,
+      "elapsed_sec": 135.6,
+      "sha256": "10780dfac4d75754cbacee50bd1e57c9cfc1116e87fc9e15c1bb52ee6f6c5e7d"
+    },
+    {
+      "symbol": "AVGO",
+      "cached": false,
+      "rows": 519482,
+      "meta_fb_stitched": false,
+      "elapsed_sec": 93.5,
+      "sha256": "289b5037764eea7e51e555774da010b56e587acc0da6e2e7f9c84127f7683fd8"
+    },
+    {
+      "symbol": "NFLX",
+      "cached": false,
+      "rows": 524251,
+      "meta_fb_stitched": false,
+      "elapsed_sec": 254.1,
+      "sha256": "f7c18305fae3bda43cbddce8cc4896ee0c0ac11602dd22a016ca2707710cd5d7"
+    },
+    {
+      "symbol": "QQQ",
+      "cached": false,
+      "rows": 527058,
+      "meta_fb_stitched": false,
+      "elapsed_sec": 204.6,
+      "sha256": "dea71970f659a4af86392f85ce6cb6447573a539461c573e65a6509f13fa9473"
+    },
+    {
+      "symbol": "SPY",
+      "cached": false,
+      "rows": 527249,
+      "meta_fb_stitched": false,
+      "elapsed_sec": 384.2,
+      "sha256": "01a86a03b38d720f024e6bf731e459ca42581e619ae24dd2404d89803bf5e8c6"
+    }
+  ],
+  "overlap_vs_sip_3y": {
+    "TSLA": {
+      "matched_rows": 331477,
+      "max_abs_close_diff": 0.0,
+      "max_abs_vol_diff": 0.0,
+      "max_abs_logret_diff": 0.0
+    },
+    "NVDA": {
+      "matched_rows": 331358,
+      "max_abs_close_diff": 0.0,
+      "max_abs_vol_diff": 0.0,
+      "max_abs_logret_diff": 0.0
+    },
+    "QQQ": {
+      "matched_rows": 331034,
+      "max_abs_close_diff": 0.0,
+      "max_abs_vol_diff": 0.0,
+      "max_abs_logret_diff": 0.0
+    },
+    "SPY": {
+      "matched_rows": 331151,
+      "max_abs_close_diff": 0.0,
+      "max_abs_vol_diff": 0.0,
+      "max_abs_logret_diff": 0.0
+    }
+  }
+}

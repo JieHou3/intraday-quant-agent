@@ -1,0 +1,82 @@
+{
+  "ok": true,
+  "sampled_dates": [
+    "2023-06-02",
+    "2023-06-12",
+    "2023-06-14",
+    "2023-08-03",
+    "2023-09-08",
+    "2023-11-14",
+    "2023-11-22",
+    "2024-04-22",
+    "2024-05-31",
+    "2024-09-23",
+    "2024-10-07",
+    "2024-12-26",
+    "2025-03-20",
+    "2025-05-22",
+    "2025-05-23",
+    "2025-06-06",
+    "2025-06-16",
+    "2025-07-16",
+    "2026-02-05",
+    "2026-02-11"
+  ],
+  "n_samples": 480,
+  "panel_median_half_spread_bps": 0.8816,
+  "panel_p75_half_spread_bps": 2.6189,
+  "impact_allowance_bps": 0.5,
+  "cost_calibrated_bps_per_side": 3.12,
+  "effective_cost_bps_per_side": 3.12,
+  "per_symbol": {
+    "AAPL": {
+      "median_half_spread_bps": 0.4588,
+      "p75_half_spread_bps": 0.5452
+    },
+    "AMD": {
+      "median_half_spread_bps": 0.937,
+      "p75_half_spread_bps": 1.1814
+    },
+    "AMZN": {
+      "median_half_spread_bps": 0.6274,
+      "p75_half_spread_bps": 0.7918
+    },
+    "AVGO": {
+      "median_half_spread_bps": 3.5715,
+      "p75_half_spread_bps": 4.2841
+    },
+    "GOOGL": {
+      "median_half_spread_bps": 0.5578,
+      "p75_half_spread_bps": 0.7554
+    },
+    "META": {
+      "median_half_spread_bps": 2.2737,
+      "p75_half_spread_bps": 2.9329
+    },
+    "MSFT": {
+      "median_half_spread_bps": 1.0928,
+      "p75_half_spread_bps": 1.3609
+    },
+    "NFLX": {
+      "median_half_spread_bps": 4.077,
+      "p75_half_spread_bps": 4.9498
+    },
+    "NVDA": {
+      "median_half_spread_bps": 0.7837,
+      "p75_half_spread_bps": 1.3953
+    },
+    "QQQ": {
+      "median_half_spread_bps": 0.1516,
+      "p75_half_spread_bps": 0.258
+    },
+    "SPY": {
+      "median_half_spread_bps": 0.1134,
+      "p75_half_spread_bps": 0.1471
+    },
+    "TSLA": {
+      "median_half_spread_bps": 1.3224,
+      "p75_half_spread_bps": 1.7062
+    }
+  },
+  "partial_error": null
+}

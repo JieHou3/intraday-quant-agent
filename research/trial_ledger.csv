@@ -1,0 +1,19 @@
+trial_id,round,arm,universe,timeframe,primary_metric,cost_bps_per_side,status,notes
+R2-B0,R2,B0,TSLA,3m_1m_exec,net_pnl_usd,3.0,NO_GO,Daily-reset RQK+EMA+KAMA baseline (726d)
+R2-B1,R2,B1,TSLA,3m_1m_exec,net_pnl_usd,3.0,BASELINE_REF,Continuous RTH indicators; 11Q +4.33bps gross / -1.66bps net (-$1032)
+R2-PA01,R2,PA01,TSLA,3m_1m_exec,net_pnl_usd,3.0,NO_GO,Opening Range Breakout Retest
+R2-PA02,R2,PA02,TSLA,3m_1m_exec,net_pnl_usd,3.0,NO_GO,Key-Level Liquidity Sweep
+R2-PA03,R2,PA03,TSLA,3m_1m_exec,net_pnl_usd,3.0,NO_GO,Trend Pullback Continuation
+R2-PA04,R2,PA04,TSLA,3m_1m_exec,net_pnl_usd,3.0,NO_GO,Compression Breakout Retest
+R2-PA05,R2,PA05,TSLA,3m_1m_exec,net_pnl_usd,3.0,NO_GO,Failed 10-Bar Breakout
+R2-PA06,R2,PA06,TSLA,3m_1m_exec,net_pnl_usd,3.0,NO_GO,Multi-Timeframe Structure Breakout
+R3P0-B1,R3-P0,B1,TSLA,60m_event,c2_delta_net3_bps,3.0,INSUFFICIENT,Event study matched controls
+R3P0-PA02,R3-P0,PA02,TSLA,60m_event,c2_delta_net3_bps,3.0,INSUFFICIENT,Event study matched controls
+R3P0-PA06,R3-P0,PA06,TSLA,60m_event,c2_delta_net3_bps,3.0,NO_SUPPORT,Event study matched controls
+R4A-H2CLOCK,R4-A,R3-H2-clock,TSLA,15m_entry_1m_exec,net_diff_vs_b1_usd,3.0,FALSIFIED,-$994.64 vs B1 (11Q bps_3)
+R4B-M0,R4-B,M0,TSLA,3m_y60,within_day_ic_bias_diag,3.0,BASELINE_REF,ET 30m bucket mean
+R4B-M1,R4-B,M1,TSLA,3m_y60,within_day_ic_vs_m0,3.0,INFORMATION_ONLY,Ridge alpha=10; pooled_ic=+0.0188
+R4B-M2,R4-B,M2,TSLA,3m_y60,q5_replay_and_signflip_null,3.0,NO_GO,CatBoost depth=4; Q5 -$2854; 47/50 naive null trigger
+R5-A0,R5,A0_ORMOM,12SYM_MEGA_ETF,session_0945_1550,pooled_oos_ic_emp_p_and_net,max3_cal,PREREGISTERED,Zero-param sign(or_ret)
+R5-A1,R5,A1_RIDGE,12SYM_MEGA_ETF,session_0945_1550,pooled_oos_ic_emp_p_and_net,max3_cal,PREREGISTERED,Pooled Ridge time-split CV alpha in {1;10;100}
+R5-A2,R5,A2_CATBOOST,12SYM_MEGA_ETF,session_0945_1550,pooled_oos_ic_emp_p_and_net,max3_cal,PREREGISTERED,CatBoost depth=4 lr=0.03 <=500 iter l2=10 +-5sigma

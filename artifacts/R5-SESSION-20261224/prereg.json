@@ -1,0 +1,71 @@
+{
+  "run_id": "R5-SESSION-20261224",
+  "design": "R5-A-SESSION",
+  "symbols": [
+    "TSLA",
+    "NVDA",
+    "AAPL",
+    "MSFT",
+    "AMZN",
+    "META",
+    "GOOGL",
+    "AMD",
+    "AVGO",
+    "NFLX",
+    "QQQ",
+    "SPY"
+  ],
+  "feed": "sip",
+  "adjustment": "split",
+  "adjustment_asof": "2026-12-23",
+  "burn_in": "2021-01-04..2023-05-31",
+  "oos_window": "2023-06-01..2026-05-22",
+  "sealed_windows_untouched": "2026-06-01..2026-11-30",
+  "refit_cadence": "monthly_expanding",
+  "embargo_trading_days": 1,
+  "entry_et": "09:45:00 open",
+  "exit_et": "15:50:00 open",
+  "target": "log(O_15:50 / O_09:45)",
+  "features_8": [
+    "or_ret",
+    "gap",
+    "mkt_or",
+    "or_range_atr",
+    "or_rvol",
+    "ret_1d",
+    "ret_5d",
+    "rv20"
+  ],
+  "feature_scaling": "per_symbol_rolling_60d_zscore_clip5",
+  "arms": {
+    "A0_ORMOM": "sign(or_ret)",
+    "A1_RIDGE": "pooled_ridge_time_cv_alpha_1_10_100",
+    "A2_CATBOOST": "depth4_lr0.03_iter500_l2_10_winsor5_earlystop20pct"
+  },
+  "holm_alpha": 0.05,
+  "position_sizing": "always_in_sign_min_2000_or_60_over_sigma20d_integer_shares_gross24k",
+  "effective_cost_bps_per_side": 3.12,
+  "cost_grid_bps_per_side": [
+    0,
+    1,
+    2,
+    3,
+    5
+  ],
+  "early_kill_ic_threshold": 0.015,
+  "block_lengths": [
+    1,
+    5,
+    10,
+    20
+  ],
+  "gates": {
+    "fpr_max": 0.05,
+    "power_065_min": 0.8,
+    "loso_min": 10,
+    "max_sym_gross_share": 0.4,
+    "pos_q_min": 0.6,
+    "net_5bps_floor_usd": -250.0
+  },
+  "canonical_sha256": "49cada41fbce6a56aa771e18f2ab47461968d8b286140a24fdb52c4143904367"
+}

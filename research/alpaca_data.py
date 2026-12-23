@@ -23,6 +23,7 @@ from quant_research.downloaders.alpaca import load_alpaca_keys
 from research.data import MAX_ALLOWED_DATE
 
 ALPACA_BARS_URL = "https://data.alpaca.markets/v2/stocks/bars"
+ALPACA_QUOTES_URL = "https://data.alpaca.markets/v2/stocks/quotes"
 SEALED_START = "2026-05-23"
 ALLOWED_FEEDS = ("sip", "iex")
 ALLOWED_ADJUSTMENTS = ("raw", "split", "all")
@@ -293,3 +294,85 @@ def cache_alpaca_bars(
     man_tmp.write_text(json.dumps(entries, indent=2, ensure_ascii=False), encoding="utf-8")
     man_tmp.replace(man_path)
     return meta
+
+
+def fetch_alpaca_quotes_window(
+    symbol: str,
+    start_ts: str | pd.Timestamp,
+    end_ts: str | pd.Timestamp,
+    *,
+    feed: str = "sip",
+    limit: int = 500,
+    keys_file: str | Path = "Alpaca_API_Keys.txt",
+    max_allowed_date: str = MAX_ALLOWED_DATE,
+    session_http: Any | None = None,
+    max_retries: int = 3,
+    timeout: int = 30,
+) -> pd.DataFrame:
+    """Fetch read-only historical NBBO/IEX quotes inside a short sealed-window-safe range."""
+    sym, t_start, t_end, _ = validate_fetch_request(
+        symbol=symbol,
+        start_ts=start_ts,
+        end_ts=end_ts,
+        feed=feed,
+        adjustment="raw",
+        out_dir=_REPO_ROOT / "data" / "alpaca_cache",
+        max_allowed_date=max_allowed_date,
+    )
+    feed_l = str(feed).strip().lower()
+
+    kpath = Path(keys_file)
+    if not kpath.is_absolute() and not kpath.exists():
+        kpath = _REPO_ROOT / kpath
+    key, secret = load_alpaca_keys(kpath)
+    if not key or not secret:
+        raise RuntimeError("ALPACA_CREDENTIALS_MISSING")
+
+    headers = {"APCA-API-KEY-ID": key, "APCA-API-SECRET-KEY": secret}
+    http = session_http if session_http is not None else requests
+    params = {
+        "symbols": sym,
+        "start": t_start.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "end": t_end.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "feed": feed_l,
+        "limit": int(limit),
+    }
+
+    payload: dict[str, Any] | None = None
+    for attempt in range(max_retries):
+        try:
+            resp = http.get(ALPACA_QUOTES_URL, headers=headers, params=params, timeout=timeout)
+            status = int(getattr(resp, "status_code", 200))
+            if status in (429, 500, 502, 503, 504) and attempt < max_retries - 1:
+                time.sleep(0.5 * (2 ** attempt))
+                continue
+            if status >= 400:
+                raise RuntimeError(f"ALPACA_QUOTES_HTTP_ERROR status={status} symbol={sym} feed={feed_l}")
+            payload = resp.json()
+            break
+        except RequestException as exc:
+            r = getattr(exc, "response", None)
+            status = int(r.status_code) if (r is not None and getattr(r, "status_code", None) is not None) else -1
+            if status in (429, 500, 502, 503, 504) and attempt < max_retries - 1:
+                time.sleep(0.5 * (2 ** attempt))
+                continue
+            raise RuntimeError(f"ALPACA_QUOTES_FAILED status={status} symbol={sym} feed={feed_l}") from None
+
+    q_cols = ["timestamp", "bid_price", "bid_size", "ask_price", "ask_size"]
+    if payload is None:
+        return pd.DataFrame(columns=q_cols)
+    quotes = (payload.get("quotes") or {}).get(sym) or []
+    if not quotes:
+        return pd.DataFrame(columns=q_cols)
+    df = pd.DataFrame(quotes).rename(
+        columns={"t": "timestamp", "bp": "bid_price", "bs": "bid_size", "ap": "ask_price", "as": "ask_size"}
+    )
+    for col in q_cols:
+        if col not in df.columns:
+            df[col] = pd.NA
+    df = df[q_cols].copy()
+    df["timestamp"] = pd.to_datetime(df["timestamp"], utc=True)
+    for col in ("bid_price", "ask_price", "bid_size", "ask_size"):
+        df[col] = pd.to_numeric(df[col], errors="coerce")
+    df = df.loc[(df["bid_price"] > 0) & (df["ask_price"] > df["bid_price"])].sort_values("timestamp").reset_index(drop=True)
+    return df
