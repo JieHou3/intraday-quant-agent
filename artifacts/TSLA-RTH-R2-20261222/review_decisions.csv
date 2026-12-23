@@ -1,0 +1,9 @@
+arm,diagnosis,action,goal,evidence_hash
+B0,COST,COST,检验交易成本敏感性,77adca5b20fa9223
+B1,TAIL,TAIL,定位回撤来源,64667c7487f66207
+PA01,EDGE,EDGE,检查交易机会质量,4ce553f2989e477f
+PA02,TAIL,TAIL,定位回撤来源,7ece07eaa158e00b
+PA03,EDGE,EDGE,检查交易机会质量,4b19cc3b3927d257
+PA04,EDGE,EDGE,检查交易机会质量,7361b714413dcfb6
+PA05,TAIL,TAIL,定位回撤来源,36446dc68b74ad94
+PA06,EDGE,EDGE,检查交易机会质量,ceee5be56483f34e

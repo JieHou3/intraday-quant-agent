@@ -1,0 +1,9 @@
+symbol,feed_label,path,sha256,rows_total,rows_rth,sessions,first_session,last_session,rows_after_2026_05_22,duplicate_ts,non_monotonic,nan_rows,neg_vol_rows,ohlc_envelope_bad,full_sessions_100pct,incomplete_sessions,total_missing_1m_slots,max_missing_1m_in_session,sessions_missing_final_10m,early_close_sessions_present,raw_early_close_post13_bars,overnight_jumps_gt_25pct,jump_details
+TSLA,sip,TSLA.csv,0ea297b04da41ca000b488d58544c70a0e679e0340a0f9fe5f7b7898fba951de,783915,330060,850,2023-01-03,2026-05-22,0,0,False,0,0,0,850,0,0,0,0,8,1417,0,none
+NVDA,sip,NVDA.csv,b2a5a780d9c9cfdd6a1e950037c2c7f37b62c3055e1fa2edd6b1037b5bfa21a0,753927,330060,850,2023-01-03,2026-05-22,0,0,False,0,0,0,850,0,0,0,0,8,1298,1,2023-05-25:+26.2%
+QQQ,sip,QQQ.csv,dbc0458b6114767a0e939751a99e898418d9e27096030187a051342a18d33b26,731934,330060,850,2023-01-03,2026-05-22,0,0,False,0,0,0,850,0,0,0,0,8,974,0,none
+SPY,sip,SPY.csv,b08ae805b032e4ba2e68d8af64624f1ad5c7e4f8197887b384420237d7b332f1,701585,330056,850,2023-01-03,2026-05-22,0,0,False,0,0,0,849,1,4,4,0,8,1095,0,none
+TSLA,raw_unverified,TSLA.csv,59e74d711d2aa37b88abafbb23fe40edfa8e8dc01093412abf1396ab4d7865b9,1983,1950,5,2026-05-18,2026-05-22,0,0,False,0,0,0,5,0,0,0,0,0,0,0,none
+NVDA,raw_unverified,NVDA.csv,4865cfe314be767acb17a976aa515d09b58c0c5d92ff9950d43f81b39ea7e0d5,2033,1950,5,2026-05-18,2026-05-22,0,0,False,0,0,0,5,0,0,0,0,0,0,0,none
+QQQ,raw_unverified,QQQ.csv,6fa53cf811b2dc53ab5d21195ba1e06dadbb5bb8d4817bb90b9415f13533f399,1965,1929,5,2026-05-18,2026-05-22,0,0,False,0,0,0,0,5,21,8,0,0,0,0,none
+SPY,raw_unverified,SPY.csv,408d37ab7be4682d48aa368c29de55feb0e7e628dd327892bdec962eb2db2780,2002,1949,5,2026-05-18,2026-05-22,0,0,False,0,0,0,4,1,1,1,0,0,0,0,none

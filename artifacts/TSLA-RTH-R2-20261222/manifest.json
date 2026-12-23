@@ -1,0 +1,25 @@
+{
+  "run_id": "TSLA-RTH-R2-20261222",
+  "python": "3.13.12 (tags/v3.13.12:1cbe481, Feb  3 2026, 18:22:25) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "numpy": "2.2.3",
+  "pandas": "2.2.3",
+  "max_allowed_date": "2026-05-22",
+  "sealed_reserved": [
+    "2026-06-01..2026-08-31",
+    "2026-09-01..2026-11-30"
+  ],
+  "code_hashes": {
+    "research/data.py": "32fbe4854e5bc4f178992f72edeac518f48db0488aab9bd493586b069e8f4f67",
+    "research/features.py": "799caef24190d0db6ba541e5ca64b6d11a10121d45ce6a0efb015c62b86a852a",
+    "research/engine.py": "cfc0b82f0ccc52b21d58a76225083056927b68e576f56b9cdbf5cb6dae892561",
+    "research/strategies.py": "fc4c36734ef37c6e10ba80d7729c292353f5a2c211989f3734ac0faf85b54434",
+    "research/evaluation.py": "c1b34a7115e6badee054abeba3a2baa76f6b5a41e5025df28d4c843c4cd7dee1",
+    "research/run_r2_experiment.py": "923e17fdc25d7894797af9de02e09d4c33a923f1b28ad55ce4aefdf77088bc01",
+    "policy.json": "e96038e896610b18eee7d1b12a3cf120034621ad75a95e4aa874b7a0514b3c9d",
+    "experiment.json": "3d0c2ac75c504c0e4592e13d2c386ca6ce15524f28a5e1b905cbba63fdb23afa",
+    "review.py": "ca2b79cf2e5720a5179b64bed975c567fa6b312657cc8c4471a846767cc60475"
+  },
+  "tsla_sip_sha256": "0ea297b04da41ca000b488d58544c70a0e679e0340a0f9fe5f7b7898fba951de",
+  "elapsed_sec": 198.25
+}

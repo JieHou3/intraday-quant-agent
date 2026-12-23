@@ -1,0 +1,13 @@
+{
+  "run_id": "TSLA-RTH-R2-20261222-B0-bps3",
+  "symbol": "TSLA",
+  "mode": "development",
+  "policy": "research-2",
+  "evidence_hash": "77adca5b20fa922303c500f5f7b071d210fc2b5e98f8b053316e971b1e700f4b",
+  "diagnosis": "COST",
+  "action": "COST",
+  "goal": "检验交易成本敏感性",
+  "next_check": "固定方向和退出，仅对比预估毛优势覆盖压力成本的入场过滤",
+  "order_authorized": false,
+  "deployment_authorized": false
+}

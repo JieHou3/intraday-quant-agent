@@ -1,0 +1,13 @@
+{
+  "run_id": "TSLA-RTH-R2-20261222-PA01-bps3",
+  "symbol": "TSLA",
+  "mode": "development",
+  "policy": "research-2",
+  "evidence_hash": "4ce553f2989e477f8ee8576b0694c3fd94c38b280747a1f0e7d581d41de34f6f",
+  "diagnosis": "EDGE",
+  "action": "EDGE",
+  "goal": "检查交易机会质量",
+  "next_check": "按 05 拆分时段和结构，对本策略选择一项有证据的变化做配对回放",
+  "order_authorized": false,
+  "deployment_authorized": false
+}

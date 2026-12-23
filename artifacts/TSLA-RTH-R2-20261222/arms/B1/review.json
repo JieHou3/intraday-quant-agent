@@ -1,0 +1,13 @@
+{
+  "run_id": "TSLA-RTH-R2-20261222-B1-bps3",
+  "symbol": "TSLA",
+  "mode": "development",
+  "policy": "research-2",
+  "evidence_hash": "64667c7487f662070b12aa8fb26dc1951e1957197617c3e9d52370deddd1e410",
+  "diagnosis": "TAIL",
+  "action": "TAIL",
+  "goal": "定位回撤来源",
+  "next_check": "按日和入场状态分解最差路径，单独回放初始止损有效性",
+  "order_authorized": false,
+  "deployment_authorized": false
+}

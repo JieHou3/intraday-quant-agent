@@ -1,0 +1,9 @@
+arm,raw_signals,sip_signals,intersection,union,jaccard,raw_trades,raw_net_bps3,sip_trades,sip_net_bps3,warmup_note
+B0,290,295,273,312,0.875,12,-3.5463835751678285,10,53.76176892096014,5d_comparable
+B1,356,362,338,380,0.8894736842105263,16,-3.9592852212609557,13,56.98023446940225,5d_comparable
+PA01,6,6,4,8,0.5,5,5.738798426666974,6,-35.57919465869985,5d_comparable
+PA02,0,0,0,0,,0,0.0,0,0.0,blocked_needs_20d_vol
+PA03,4,3,3,4,0.75,4,-25.18590319666653,3,-11.190833215733672,5d_comparable
+PA04,0,0,0,0,,0,0.0,0,0.0,blocked_needs_train_q25
+PA05,10,7,7,10,0.7,9,-37.84733137499998,7,-30.22614043750023,5d_comparable
+PA06,0,0,0,0,,0,0.0,0,0.0,5d_comparable
