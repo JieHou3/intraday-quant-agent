@@ -1,0 +1,40 @@
+{
+  "run_id": "R5-SESSION-20261224",
+  "oos_window": "2023-06-01..2026-05-22",
+  "oos_days": 739,
+  "effective_cost_bps_per_side": 3.12,
+  "early_kill_catboost_null": false,
+  "chosen_ridge_alpha_median": 100.0,
+  "always_long_net_eff_usd": -6823.07,
+  "always_long_gross_usd": 3316.15,
+  "blind_mdic_80_alpha05": 0.0817,
+  "verdicts": {
+    "A0_ORMOM": {
+      "verdict": "UNDERPOWERED",
+      "P1_prediction": false,
+      "P2_economic": false,
+      "P3_robustness": false,
+      "P4_governance": false,
+      "dependence_fragile": false
+    },
+    "A1_RIDGE": {
+      "verdict": "UNDERPOWERED",
+      "P1_prediction": false,
+      "P2_economic": false,
+      "P3_robustness": false,
+      "P4_governance": false,
+      "dependence_fragile": false
+    },
+    "A2_CATBOOST": {
+      "verdict": "UNDERPOWERED",
+      "P1_prediction": false,
+      "P2_economic": false,
+      "P3_robustness": false,
+      "P4_governance": false,
+      "dependence_fragile": false
+    }
+  },
+  "any_go_or_provisional": false,
+  "r6_recommended_branch": "R6-XS",
+  "elapsed_sec": 10.3
+}

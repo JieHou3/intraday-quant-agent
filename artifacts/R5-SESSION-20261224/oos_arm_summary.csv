@@ -1,0 +1,4 @@
+arm,pooled_pearson_ic_vol,pooled_spearman_ic_vol,emp_p,holm_p,worst_b_ic_lb95,trades,gross_usd,net_at_eff_usd,net_at_symq_usd,net_at_5bps_usd,long_gross_usd,short_gross_usd,gross_bps,net_bps_eff,daily_dd_usd,loso_pos,pos_q_frac,verdict,dependence_fragile
+A0_ORMOM,0.04001,0.03616,0.0398,0.1194,0.01012,8839,9038.69,-1073.56,1873.79,-7166.84,6167.14,2871.55,5.58,-0.66,4096.93,1/12,0.692,UNDERPOWERED,False
+A1_RIDGE,-0.00836,-0.00795,0.56219,0.56219,-0.044321,8862,-4063.05,-14202.26,-11251.53,-20311.79,-373.45,-3689.6,-2.5,-8.74,14247.16,0/12,0.308,UNDERPOWERED,False
+A2_CATBOOST,0.03475,-0.00739,0.07463,0.14925,-0.025874,8862,-1605.72,-11744.93,-8794.2,-17854.46,855.21,-2460.93,-0.99,-7.23,15262.57,0/12,0.385,UNDERPOWERED,False
