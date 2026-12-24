@@ -1,0 +1,47 @@
+{
+  "run_id": "R7-MKT-PRE2021-20261224",
+  "design": "R7-MKT-PRE2021",
+  "symbols": [
+    "SPY",
+    "QQQ"
+  ],
+  "untouched_window": "2016-01-04..2020-12-31",
+  "clean_oot_pooled_window": "2016-01-04..2023-05-31",
+  "r5_discovery_ref_window": "2023-06-01..2026-05-22",
+  "sealed_windows_untouched": "2026-06-01..2026-11-30",
+  "max_allowed_date": "2026-05-22",
+  "early_close_dates_pre2021": [
+    "2016-11-25",
+    "2017-07-03",
+    "2017-11-24",
+    "2018-07-03",
+    "2018-11-23",
+    "2018-12-24",
+    "2019-07-03",
+    "2019-11-29",
+    "2019-12-24",
+    "2020-11-27",
+    "2020-12-24"
+  ],
+  "signal": "sign(log(C_0944 / O_1Day_open))",
+  "signal_open_fallback": "O_0930_1m",
+  "entry_nbbo_et": "09:45:00.500",
+  "exit_nbbo_et": "15:50:00.500",
+  "impact_bps_per_side": 0.5,
+  "position_sizing": "fractional_min_2000_or_60_over_sigma20d_trailing",
+  "block_lengths": [
+    1,
+    5,
+    10,
+    20
+  ],
+  "bootstrap_reps": 2000,
+  "null_worlds": 1000,
+  "cumulative_trials_through_r7": 23,
+  "gates": {
+    "clean_oot_alpha_one_sided": 0.05,
+    "min_pos_years_2016_2022": 5,
+    "total_years_2016_2022": 7
+  },
+  "canonical_sha256": "f8d01546d92177bc946d0cf2540050c83e0c9a393f2f5cb1c39938fa78128e70"
+}

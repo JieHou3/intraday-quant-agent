@@ -1,22 +1,24 @@
-trial_id,round,arm,universe,timeframe,primary_metric,cost_bps_per_side,status,notes
-R2-B0,R2,B0,TSLA,3m_1m_exec,net_pnl_usd,3.0,NO_GO,Daily-reset RQK+EMA+KAMA baseline (726d)
-R2-B1,R2,B1,TSLA,3m_1m_exec,net_pnl_usd,3.0,BASELINE_REF,Continuous RTH indicators; 11Q +4.33bps gross / -1.66bps net (-$1032)
-R2-PA01,R2,PA01,TSLA,3m_1m_exec,net_pnl_usd,3.0,NO_GO,Opening Range Breakout Retest
-R2-PA02,R2,PA02,TSLA,3m_1m_exec,net_pnl_usd,3.0,NO_GO,Key-Level Liquidity Sweep
-R2-PA03,R2,PA03,TSLA,3m_1m_exec,net_pnl_usd,3.0,NO_GO,Trend Pullback Continuation
-R2-PA04,R2,PA04,TSLA,3m_1m_exec,net_pnl_usd,3.0,NO_GO,Compression Breakout Retest
-R2-PA05,R2,PA05,TSLA,3m_1m_exec,net_pnl_usd,3.0,NO_GO,Failed 10-Bar Breakout
-R2-PA06,R2,PA06,TSLA,3m_1m_exec,net_pnl_usd,3.0,NO_GO,Multi-Timeframe Structure Breakout
-R3P0-B1,R3-P0,B1,TSLA,60m_event,c2_delta_net3_bps,3.0,INSUFFICIENT,Event study matched controls
-R3P0-PA02,R3-P0,PA02,TSLA,60m_event,c2_delta_net3_bps,3.0,INSUFFICIENT,Event study matched controls
-R3P0-PA06,R3-P0,PA06,TSLA,60m_event,c2_delta_net3_bps,3.0,NO_SUPPORT,Event study matched controls
-R4A-H2CLOCK,R4-A,R3-H2-clock,TSLA,15m_entry_1m_exec,net_diff_vs_b1_usd,3.0,FALSIFIED,-$994.64 vs B1 (11Q bps_3)
-R4B-M0,R4-B,M0,TSLA,3m_y60,within_day_ic_bias_diag,3.0,BASELINE_REF,ET 30m bucket mean
-R4B-M1,R4-B,M1,TSLA,3m_y60,within_day_ic_vs_m0,3.0,INFORMATION_ONLY,Ridge alpha=10; pooled_ic=+0.0188
-R4B-M2,R4-B,M2,TSLA,3m_y60,q5_replay_and_signflip_null,3.0,NO_GO,CatBoost depth=4; Q5 -$2854; 47/50 naive null trigger
-R5-A0,R5,A0_ORMOM,12SYM_MEGA_ETF,session_0945_1550,pooled_oos_ic_emp_p_and_net,3.12,UNDERPOWERED,Zero-param sign(or_ret); IC=+0.04001 emp_p=0.0398 Holm=0.1194 MDIC80=0.0817; gross=+$9038.69 net@symq=+$1873.79 net@3.12=-$1073.56
-R5-A1,R5,A1_RIDGE,12SYM_MEGA_ETF,session_0945_1550,pooled_oos_ic_emp_p_and_net,3.12,UNDERPOWERED,Pooled Ridge WLS; IC=-0.00836 gross=-$4063.05 net@3.12=-$14138.28
-R5-A2,R5,A2_CATBOOST,12SYM_MEGA_ETF,session_0945_1550,pooled_oos_ic_emp_p_and_net,3.12,UNDERPOWERED,CatBoost depth=4 lr=0.03 <=500 iter l2=10; IC=+0.03475 gross=-$1605.72 net@3.12=-$11710.17
-R6-H1-ORMOM,R6,A0_ORMOM,U_ORIG_12_BURNIN_AND_U_NEW_26,session_0945_1550_nbbo,daily_ew_ic_worst_b_and_gross_nbbo,exact_nbbo+0.5,INCONCLUSIVE,H1 IC=+0.01133 p=0.3283 gross=+$1552 net=-$3949; G2 IC=-0.01447 10/26 net=-$26990; G3 net=-$30940; G4 sq=96.66%; G5 1/4
-R6-SEC-MKT,R6,A0_MKT,SPY_QQQ,session_0945_1550_nbbo,burnin_net_nbbo_and_ic,exact_nbbo+0.5,NOT_SIG_DIAG,Burn-in IC=+0.01179 p_holm=0.6717 gross=+$548 net=+$221; Full 1333d IC=+0.02595 net=+$1062 (0.70bps/side)
-R6-SEC-Z05-TRAIL,R6,A0_Z05_TRAIL,U_ORIG_12_BURNIN_AND_U_NEW_26,session_0945_1550_nbbo,burnin_net_nbbo_and_ic,exact_nbbo+0.5,NOT_SIG_DIAG,Burn-in IC=+0.01282 p_holm=0.6717 gross=+$2098 net=-$1121; R5 win +$2206 net NBBO
+trial_id,round,arm,universe,timeframe,primary_metric,cost_bps_per_side,status,economic_status,notes
+R2-B0,R2,B0,TSLA,3m_1m_exec,net_pnl_usd,3.0,NO_GO,CLOSED,Daily-reset RQK+EMA+KAMA baseline (726d)
+R2-B1,R2,B1,TSLA,3m_1m_exec,net_pnl_usd,3.0,BASELINE_REF,CLOSED,Continuous RTH indicators; 11Q +4.33bps gross / -1.66bps net (-$1032)
+R2-PA01,R2,PA01,TSLA,3m_1m_exec,net_pnl_usd,3.0,NO_GO,CLOSED,Opening Range Breakout Retest
+R2-PA02,R2,PA02,TSLA,3m_1m_exec,net_pnl_usd,3.0,NO_GO,CLOSED,Key-Level Liquidity Sweep
+R2-PA03,R2,PA03,TSLA,3m_1m_exec,net_pnl_usd,3.0,NO_GO,CLOSED,Trend Pullback Continuation
+R2-PA04,R2,PA04,TSLA,3m_1m_exec,net_pnl_usd,3.0,NO_GO,CLOSED,Compression Breakout Retest
+R2-PA05,R2,PA05,TSLA,3m_1m_exec,net_pnl_usd,3.0,NO_GO,CLOSED,Failed 10-Bar Breakout
+R2-PA06,R2,PA06,TSLA,3m_1m_exec,net_pnl_usd,3.0,NO_GO,CLOSED,Multi-Timeframe Structure Breakout
+R3P0-B1,R3-P0,B1,TSLA,60m_event,c2_delta_net3_bps,3.0,INSUFFICIENT,CLOSED,Event study matched controls
+R3P0-PA02,R3-P0,PA02,TSLA,60m_event,c2_delta_net3_bps,3.0,INSUFFICIENT,CLOSED,Event study matched controls
+R3P0-PA06,R3-P0,PA06,TSLA,60m_event,c2_delta_net3_bps,3.0,NO_SUPPORT,CLOSED,Event study matched controls
+R4A-H2CLOCK,R4-A,R3-H2-clock,TSLA,15m_entry_1m_exec,net_diff_vs_b1_usd,3.0,FALSIFIED,CLOSED,-$994.64 vs B1 (11Q bps_3)
+R4B-M0,R4-B,M0,TSLA,3m_y60,within_day_ic_bias_diag,3.0,BASELINE_REF,DIAG_REF,ET 30m bucket mean
+R4B-M1,R4-B,M1,TSLA,3m_y60,within_day_ic_vs_m0,3.0,INFORMATION_ONLY,CLOSED,Ridge alpha=10; pooled_ic=+0.0188
+R4B-M2,R4-B,M2,TSLA,3m_y60,q5_replay_and_signflip_null,3.0,NO_GO,CLOSED,CatBoost depth=4; Q5 -$2854; 47/50 naive null trigger
+R5-A0,R5,A0_ORMOM,12SYM_MEGA_ETF,session_0945_1550,pooled_oos_ic_emp_p_and_net,3.12,UNDERPOWERED,CLOSED_PANEL_ORMOM,Zero-param sign(or_ret); IC=+0.04001 emp_p=0.0398 Holm=0.1194 MDIC80=0.0817; gross=+$9038.69 net@symq=+$1873.79 net@3.12=-$1073.56
+R5-A1,R5,A1_RIDGE,12SYM_MEGA_ETF,session_0945_1550,pooled_oos_ic_emp_p_and_net,3.12,UNDERPOWERED,CLOSED,Pooled Ridge WLS; IC=-0.00836 gross=-$4063.05 net@3.12=-$14138.28
+R5-A2,R5,A2_CATBOOST,12SYM_MEGA_ETF,session_0945_1550,pooled_oos_ic_emp_p_and_net,3.12,UNDERPOWERED,CLOSED,CatBoost depth=4 lr=0.03 <=500 iter l2=10; IC=+0.03475 gross=-$1605.72 net@3.12=-$11710.17
+R6-H1-ORMOM,R6,A0_ORMOM,U_ORIG_12_BURNIN_AND_U_NEW_26,session_0945_1550_nbbo,daily_ew_ic_worst_b_and_gross_nbbo,exact_nbbo+0.5,INCONCLUSIVE,CLOSED_PANEL_ORMOM,H1 IC=+0.01133 p=0.3283 gross=+$1552 net=-$3949; G2 IC=-0.01447 10/26 net=-$26990; G3 net=-$30940; G4 sq=96.66%; G5 1/4
+R6-SEC-MKT,R6,A0_MKT,SPY_QQQ,session_0945_1550_nbbo,burnin_net_nbbo_and_ic,exact_nbbo+0.5,NOT_SIG_DIAG,PENDING_R7_PRE2021,Burn-in IC=+0.01179 p_holm=0.6717 gross=+$548 net=+$221; Full 1333d IC=+0.02595 net=+$1062 (0.70bps/side)
+R6-SEC-Z05-TRAIL,R6,A0_Z05_TRAIL,U_ORIG_12_BURNIN_AND_U_NEW_26,session_0945_1550_nbbo,burnin_net_nbbo_and_ic,exact_nbbo+0.5,NOT_SIG_DIAG,CLOSED_PANEL_ORMOM,Burn-in IC=+0.01282 p_holm=0.6717 gross=+$2098 net=-$1121; R5 win +$2206 net NBBO
+R6-DIAG-FRAC-H1,R6-DIAG,A0_ORMOM_FRAC,U_ORIG_12_BURNIN,session_0945_1550_nbbo,diagnostic_frac_and_bridge,exact_nbbo+0.5,DIAGNOSTIC_ONLY,CLOSED_PANEL_ORMOM,Recovered 706 pre-split GOOGL/AMZN trades (-$258.86 gross); H1 IC=+0.00978 p=0.3513 net=-$5872.25; bridge O_0930->O_1Day accounts for -$489 of R5/R6 gap
+R7-H1-MKT-PRE2021,R7,A0_MKT,SPY_QQQ,session_0945_1550_nbbo_2016_2020,daily_ew_ic_worst_b_and_net_nbbo,exact_nbbo+0.5,PREREGISTERED,PENDING,Pre-2021 untouched falsification + 2016-2023-05 clean OOT pooled gate

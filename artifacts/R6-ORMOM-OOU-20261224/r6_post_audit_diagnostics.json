@@ -1,0 +1,32 @@
+{
+  "trial_id": "R6-DIAG-FRAC-H1",
+  "purpose": "Diagnostic only (Trial #22); does NOT alter R6 preregistered verdict.",
+  "fractional_h1_u_orig_2021_2023_05": {
+    "n_trades": 7086,
+    "recovered_zero_int_trades": 706,
+    "recovered_symbols": {
+      "GOOGL": 363,
+      "AMZN": 343
+    },
+    "recovered_gross_usd": -258.85601225338746,
+    "n_days": 594,
+    "daily_ew_ic": 0.009777203259607205,
+    "worst_b_p_one_sided": 0.35132433783108447,
+    "worst_b_lb90": -0.02354096612475828,
+    "gross_usd": 1723.0094057244771,
+    "net_usd": -5872.252868134088,
+    "gross_bps_per_trade": 1.230301968643381,
+    "net_bps_per_trade": -4.193038203990157,
+    "h1_still_fails": true
+  },
+  "r5_vs_r6_step0_bridge_2023_06_2026_05": {
+    "n_matched_trades": 8858,
+    "r5_headline_reference_usd": 9038.69,
+    "r5_style_o930_simple_sig1m_usd": 9083.21059999998,
+    "o930_log_sig1m_usd": 9051.882067644576,
+    "o1d_simple_sig1m_usd": 8594.52339999998,
+    "r6_step0_o1d_log1m_sigmid_usd": 8348.766937670323,
+    "r6_nbbo_mid_simple_usd": 8138.914999999995,
+    "note": "Difference between R5 (+$9,039) and R6 Step 0 (+$8,349) decomposes into: (1) O_0930 vs O_1Day open price, (2) simple vs log return on big trend days, (3) 1m vs NBBO-mid sizing sigma20, and (4) 33 fewer matched NBBO/bar rows."
+  }
+}
