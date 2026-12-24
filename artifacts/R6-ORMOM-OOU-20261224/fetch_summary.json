@@ -1,0 +1,12 @@
+{
+  "full_rth_days": 1343,
+  "n_symbols": 38,
+  "nbbo_rows": 102017,
+  "nbbo_expected_max_rows": 102068,
+  "nbbo_coverage_pct": 99.95003331112592,
+  "invalid_ask_le_bid": 0,
+  "median_half_spread_0945_bps": 1.021676571549742,
+  "median_half_spread_1550_bps": 0.8281024859638513,
+  "min_symbol_slot_coverage_pct": 99.18093819806404,
+  "elapsed_sec": 817.6
+}

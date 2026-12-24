@@ -1,0 +1,15 @@
+{
+  "run_id": "R6-ORMOM-OOU-20261224",
+  "files_sha256": {
+    "all_symbols_summary.csv": "3f9cec1eac75d9e4d33ed8c2bda9a05645067263c10d15b1589280a3308cf981",
+    "decision.json": "87371009983017523ec77c410109eea75811f6df8d17350049823698fc70fd9b",
+    "fetch_summary.json": "9668706a5334c89d24fcbef7663f6acc4456e846c760fc64aa9c33bf8aa6c0bd",
+    "g2_cross_asset_etfs.csv": "fb83761192e9f6260918000e2c59368b8ea01d1ec01ea1cb05fb7084f3bfe423",
+    "g2_per_symbol.csv": "76c374676a242f5eaaf0add376129bdf3f79c71c4ac4caed86431e766a5b7f16",
+    "nbbo_spread_by_slot_symbol.csv": "bb209bfeed509090f523ef4e9a70037a39755b22dda0bdc3cf1bf9c9c4329fde",
+    "prereg.json": "300f473c8e4dfc9181432cfa311308341d964e069e910007c5ab84caa53db614",
+    "slice_summary.csv": "4c6bab62a3bb6bfca651ae1af433fa7cf326bf3053bf12cec2d2922c67fa594f",
+    "step0_audit.json": "1261a41f9f5a29fa19c6d9fb8d36e17f5cd6a0b9a0f828b1051e521ab61cd5b6",
+    "yearly_g3.csv": "e419a26aee2cf93a44d5d867ba5345f266623826a064e9087e48b4eb5ea031de"
+  }
+}

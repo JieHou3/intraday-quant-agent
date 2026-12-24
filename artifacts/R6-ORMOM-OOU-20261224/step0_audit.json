@@ -1,0 +1,32 @@
+{
+  "prereg_sha256_verified": true,
+  "prereg_sha256": "4a260a2e7275c3b133900e4ccb95225b20da6769f28e1e3018dce7ca7b2a51d4",
+  "max_date_in_panel": "2026-05-22",
+  "open_price_parity_1d_vs_1m0930": {
+    "n_compared": 50941,
+    "exact_match_pct": 76.70245970828998,
+    "median_abs_bps_diff": 0.0,
+    "p90_abs_bps_diff": 3.4510526052834445,
+    "or_ret_sign_agree_pct": 99.12644039182584,
+    "fallback_days_total": 38,
+    "coverage_funnel": {
+      "calendar_full_days": 1343,
+      "total_sym_days": 51034,
+      "exact_0944_present_count": 51004,
+      "or_missing_count": 0,
+      "nbbo_missing_count": 51,
+      "valid_traded_rows": 49550
+    }
+  },
+  "r5_reconcile_2023_06_to_2026_05": {
+    "n_trades": 8829,
+    "gross_1m_bar_usd": 8348.766937670322,
+    "gross_nbbo_mid_usd": 8083.264999999995,
+    "net_nbbo_exact_usd": 1217.1040809984045,
+    "median_cost_bps_per_side": 1.5595924935790226,
+    "z05_trail60_trades": 5145,
+    "z05_trail60_gross_usd": 6225.564999999993,
+    "z05_trail60_net_nbbo_usd": 2205.5800724990804
+  },
+  "contamination_disclosure": "R5 trained A1/A2 ML models on 2021-01-04..2023-05-31 using or_ret, but zero-parameter A0_ORMOM was never scored or selected on that window."
+}

@@ -100,7 +100,7 @@ def fetch_alpaca_bars_df(
     keys_file: str | Path = "Alpaca_API_Keys.txt",
     max_allowed_date: str = MAX_ALLOWED_DATE,
     session_http: Any | None = None,
-    max_retries: int = 3,
+    max_retries: int = 6,
     timeout: int = 60,
 ) -> pd.DataFrame:
     """Fetch paginated Alpaca historical stock bars into a normalized DataFrame."""
@@ -150,7 +150,8 @@ def fetch_alpaca_bars_df(
                 resp = http.get(ALPACA_BARS_URL, headers=headers, params=params, timeout=timeout)
                 status = int(getattr(resp, "status_code", 200))
                 if status in (429, 500, 502, 503, 504) and attempt < max_retries - 1:
-                    time.sleep(0.5 * (2 ** attempt))
+                    wait = 2.0 * (2 ** attempt) if status == 429 else 0.5 * (2 ** attempt)
+                    time.sleep(min(30.0, wait))
                     continue
                 if status >= 400:
                     raise RuntimeError(
@@ -376,3 +377,126 @@ def fetch_alpaca_quotes_window(
         df[col] = pd.to_numeric(df[col], errors="coerce")
     df = df.loc[(df["bid_price"] > 0) & (df["ask_price"] > df["bid_price"])].sort_values("timestamp").reset_index(drop=True)
     return df
+
+
+def fetch_alpaca_multi_quotes_snapshot(
+    symbols: list[str],
+    start_ts: str | pd.Timestamp,
+    end_ts: str | pd.Timestamp,
+    *,
+    feed: str = "sip",
+    limit: int = 10_000,
+    max_pages: int = 10,
+    keys_file: str | Path = "Alpaca_API_Keys.txt",
+    max_allowed_date: str = MAX_ALLOWED_DATE,
+    session_http: Any | None = None,
+    max_retries: int = 6,
+    timeout: int = 30,
+) -> dict[str, dict[str, Any]]:
+    """Fetch earliest valid NBBO quote per symbol inside [start_ts, end_ts] (sealed-window safe).
+
+    Returns a mapping `symbol -> {timestamp, bid_price, ask_price, bid_size, ask_size, half_spread_bps}`
+    for the earliest valid quote with `bid_price > 0` and `ask_price > bid_price`.
+    """
+    syms = [str(s).strip().upper() for s in symbols if str(s).strip()]
+    if not syms:
+        raise ValueError("INVALID_SYMBOLS: symbols must be non-empty")
+    _, t_start, t_end, _ = validate_fetch_request(
+        symbol=syms[0],
+        start_ts=start_ts,
+        end_ts=end_ts,
+        feed=feed,
+        adjustment="raw",
+        out_dir=_REPO_ROOT / "data" / "alpaca_cache",
+        max_allowed_date=max_allowed_date,
+    )
+    feed_l = str(feed).strip().lower()
+
+    kpath = Path(keys_file)
+    if not kpath.is_absolute() and not kpath.exists():
+        kpath = _REPO_ROOT / kpath
+    key, secret = load_alpaca_keys(kpath)
+    if not key or not secret:
+        raise RuntimeError("ALPACA_CREDENTIALS_MISSING")
+
+    headers = {"APCA-API-KEY-ID": key, "APCA-API-SECRET-KEY": secret}
+    http = session_http if session_http is not None else requests
+
+    start_iso = t_start.strftime("%Y-%m-%dT%H:%M:%S.%fZ")
+    end_iso = t_end.strftime("%Y-%m-%dT%H:%M:%S.%fZ")
+    best: dict[str, dict[str, Any]] = {}
+    page_token: str | None = None
+    pages = 0
+
+    while pages < max_pages:
+        pages += 1
+        params: dict[str, Any] = {
+            "symbols": ",".join(syms),
+            "start": start_iso,
+            "end": end_iso,
+            "feed": feed_l,
+            "limit": int(limit),
+            "sort": "asc",
+        }
+        if page_token:
+            params["page_token"] = page_token
+
+        payload: dict[str, Any] | None = None
+        for attempt in range(max_retries):
+            try:
+                resp = http.get(ALPACA_QUOTES_URL, headers=headers, params=params, timeout=timeout)
+                status = int(getattr(resp, "status_code", 200))
+                if status in (429, 500, 502, 503, 504) and attempt < max_retries - 1:
+                    wait = 2.0 * (2 ** attempt) if status == 429 else 0.5 * (2 ** attempt)
+                    time.sleep(min(30.0, wait))
+                    continue
+                if status >= 400:
+                    raise RuntimeError(
+                        f"ALPACA_MULTI_QUOTES_HTTP_ERROR status={status} n_syms={len(syms)} feed={feed_l}"
+                    )
+                payload = resp.json()
+                break
+            except RequestException as exc:
+                r = getattr(exc, "response", None)
+                status = int(r.status_code) if (r is not None and getattr(r, "status_code", None) is not None) else -1
+                if status in (429, 500, 502, 503, 504) and attempt < max_retries - 1:
+                    time.sleep(0.5 * (2 ** attempt))
+                    continue
+                raise RuntimeError(
+                    f"ALPACA_MULTI_QUOTES_FAILED status={status} n_syms={len(syms)} feed={feed_l}"
+                ) from None
+
+        if payload is None:
+            break
+
+        quotes_map = payload.get("quotes") or {}
+        for sym, qlist in quotes_map.items():
+            if not qlist:
+                continue
+            for q in qlist:
+                try:
+                    bp = float(q.get("bp", 0.0) or 0.0)
+                    ap = float(q.get("ap", 0.0) or 0.0)
+                except (TypeError, ValueError):
+                    continue
+                if not (bp > 0.0 and ap > bp):
+                    continue
+                ts_str = q.get("t")
+                prev = best.get(sym)
+                if prev is None or str(ts_str) < str(prev["timestamp"]):
+                    mid = 0.5 * (ap + bp)
+                    best[sym] = {
+                        "timestamp": str(ts_str),
+                        "bid_price": bp,
+                        "ask_price": ap,
+                        "bid_size": float(q.get("bs", 0.0) or 0.0),
+                        "ask_size": float(q.get("as", 0.0) or 0.0),
+                        "mid_price": mid,
+                        "half_spread_bps": (0.5 * (ap - bp) / mid) * 1e4,
+                    }
+
+        page_token = payload.get("next_page_token")
+        if not page_token:
+            break
+
+    return best

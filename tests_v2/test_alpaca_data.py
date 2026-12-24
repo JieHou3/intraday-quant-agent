@@ -9,6 +9,7 @@ import pytest
 from research.alpaca_data import (
     cache_alpaca_bars,
     fetch_alpaca_bars_df,
+    fetch_alpaca_multi_quotes_snapshot,
     fetch_alpaca_quotes_window,
     validate_fetch_request,
 )
@@ -154,4 +155,59 @@ def test_quotes_window_sealed_guard_parsing_and_redaction(tmp_path: Path):
             "TSLA", "2025-05-15T13:45:00Z", "2025-05-15T13:45:10Z", feed="sip", keys_file=keys_file, session_http=err_http
         )
     assert "QKEY_111" not in str(exc_info.value)
+    assert fake_secret not in str(exc_info.value)
+
+
+def test_multi_quotes_snapshot_earliest_valid_and_sealed_guard(tmp_path: Path):
+    keys_file = tmp_path / "dummy_keys.txt"
+    fake_secret = "MULTI_SECRET_888"
+    keys_file.write_text(f"key: MKEY_111\nsecret: {fake_secret}\n", encoding="utf-8")
+
+    with pytest.raises(ValueError, match="SEALED_WINDOW_BLOCKED"):
+        fetch_alpaca_multi_quotes_snapshot(
+            ["SPY", "QQQ"],
+            "2026-06-01T13:45:00.5Z",
+            "2026-06-01T13:45:05Z",
+            keys_file=keys_file,
+            session_http=_FakeHttp([]),
+        )
+
+    http = _FakeHttp([
+        _FakeResp(200, {
+            "quotes": {
+                "SPY": [
+                    {"t": "2025-05-15T13:45:00.600Z", "bp": 590.00, "bs": 5, "ap": 590.02, "as": 4},
+                    {"t": "2025-05-15T13:45:00.900Z", "bp": 590.01, "bs": 3, "ap": 590.04, "as": 2},
+                ],
+                "QQQ": [
+                    {"t": "2025-05-15T13:45:00.550Z", "bp": 0.0, "bs": 0, "ap": 510.0, "as": 1},
+                    {"t": "2025-05-15T13:45:00.700Z", "bp": 509.98, "bs": 4, "ap": 510.02, "as": 5},
+                ],
+            },
+            "next_page_token": None,
+        })
+    ])
+    snap = fetch_alpaca_multi_quotes_snapshot(
+        ["SPY", "QQQ"],
+        "2025-05-15T13:45:00.5Z",
+        "2025-05-15T13:45:05Z",
+        keys_file=keys_file,
+        session_http=http,
+    )
+    assert set(snap.keys()) == {"SPY", "QQQ"}
+    assert snap["SPY"]["timestamp"] == "2025-05-15T13:45:00.600Z"
+    assert snap["QQQ"]["timestamp"] == "2025-05-15T13:45:00.700Z"
+    assert snap["SPY"]["half_spread_bps"] == pytest.approx((0.01 / 590.01) * 1e4, rel=1e-6)
+
+    err_http = _FakeHttp([_FakeResp(429, {"message": "rate limit"})])
+    with pytest.raises(RuntimeError, match="ALPACA_MULTI_QUOTES_HTTP_ERROR status=429") as exc_info:
+        fetch_alpaca_multi_quotes_snapshot(
+            ["SPY"],
+            "2025-05-15T13:45:00.5Z",
+            "2025-05-15T13:45:05Z",
+            keys_file=keys_file,
+            session_http=err_http,
+            max_retries=1,
+        )
+    assert "MKEY_111" not in str(exc_info.value)
     assert fake_secret not in str(exc_info.value)
