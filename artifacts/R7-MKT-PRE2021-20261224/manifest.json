@@ -1,0 +1,10 @@
+{
+  "run_id": "R7-MKT-PRE2021-20261224",
+  "files_sha256": {
+    "decision.json": "1969909790bd3910ab6e48aba0667f8b024b517040677dcecf8427c320036af9",
+    "prereg.json": "73c9bf78ea750d16348bf27acdc11e9610e7347c4da79ae3bbd7eaa24d5ab616",
+    "slice_summary.csv": "add914a712b25dd50d65f50aa92108ab39ac103945f3d289508374e25fc1195f",
+    "subwindow_1530_diag.json": "87ff64b254dd8836cf112c171d59d9a554089e24fb9c477c371bcbad9f5aebe8",
+    "yearly_mkt_2016_2026.csv": "7ba7d7a6584f3cd2b23545efb51b60cc158d487c93358fb619212f9dc04a4f86"
+  }
+}
